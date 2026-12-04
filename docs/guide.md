@@ -37,7 +37,12 @@ The start page has three ways in:
 
 - **New Project** (Ctrl+Shift+N) makes a folder for you: a Go module with a
   `main.go`, an empty project, or a kind an extension adds. It can also clone
-  a git repository as the new project's folder.
+  a git repository as the new project's folder. A Go module can start with
+  the standard layout and a `CLAUDE.md` with the Go rules. Any kind can
+  start with
+  [Karpathy's coding guidelines](https://github.com/multica-ai/andrej-karpathy-skills)
+  in its `CLAUDE.md`, so Claude Code thinks before coding, keeps it simple
+  and changes only what was asked.
 - **Open Project** opens a `.bmproj` file.
 - **Open Folder** (Ctrl+O) opens any folder. If it has no project file yet,
   one is made for it.
@@ -61,6 +66,10 @@ The window has the usual parts:
   parts to move the window and double-click to maximise.
 - The **Explorer** on the left (Ctrl+B to hide it). It follows whatever tab
   is active, opening folders as needed, so you always see where you are.
+  Ctrl+click (Cmd+click on macOS) selects more than one file or folder, and
+  takes a selected one out again; Shift+click selects every row from the
+  last one clicked. Delete then removes them all, and dragging one moves
+  them all.
 - The **editor** in the middle, with tabs above and breadcrumbs under them.
 - The **bottom panel** (Ctrl+J): Problems, Output, Terminal and the Debug
   Console.
@@ -282,6 +291,8 @@ First-party extensions are in
 
 An extension can add a language with its highlighting and language server, a
 debugger, settings, project templates, and panels and commands of its own.
+When a language's server can format, Shift+Alt+F formats its files with the
+tab's indentation, and the extension can have them formatted on save too.
 Extensions are written by other people and run on your machine, so install
 the ones you trust.
 

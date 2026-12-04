@@ -1,40 +1,47 @@
-# BMEditor 0.1.9
+# BMEditor 0.1.10
 
 ## New
 
-- OpenCode joins Claude Code and Copilot CLI in the assistant panel: pick
-  it in Settings, Assistant. It sees BMEditor as its IDE and shows each
-  edit as a diff to accept or reject, as the others do. Use the providers
-  you connected in OpenCode itself, or pick OpenCode Zen, OpenCode Go or
-  your own provider with a model and API key in Settings.
-- The OpenCode API key is kept in Windows Credential Manager, the macOS
-  Keychain or the Secret Service, not in settings.json. A key an earlier
-  version saved there moves over at start, and Settings warns while a key
-  is still in plain text. A WSL or SSH host never stores it: the window
-  hands it over while it is connected.
-- Review assistant edits in a separate popup window: turn it on in
-  Settings, Assistant. The popup has the language server's colouring and
-  help, and its files close once every edit is accepted or rejected.
-- Alt+\ asks Copilot for a suggestion in the file, even with suggestions
-  while typing off and whichever assistant runs in the side panel.
+- Select several files and folders in the Explorer. Ctrl+click (Cmd+click
+  on macOS) adds a row, and takes it out again when it is already
+  selected; Shift+click selects every row from the last one clicked.
+  Delete removes them all after one question, and dragging one of them
+  moves them all.
+- New Project can put Karpathy's coding guidelines in the project's
+  CLAUDE.md, for every kind of project: think before coding, keep it
+  simple, change only what was asked, and check the work against a goal.
+  They come from andrej-karpathy-skills (MIT).
+- Shift+Alt+F formats any language whose language server formats, with
+  the tab's indentation.
+- For extension writers:
+  - `api.debug.start` starts a debug session with the arguments the
+    extension works out itself, after its own build.
+  - `api.lsp.request` and `api.lsp.on` reach a language's server for its
+    own requests and notifications, such as clangd's switchSourceHeader
+    and inactiveRegions.
+  - `formatOnSave` formats the extension's languages before they are
+    saved.
+  - A project kind's `detectIf` tells a folder by what a file in it holds,
+    such as a `.sln` of C++ projects from one of C# projects.
 
 ## Improved
 
-- Saving a setting that the running BMEditor server is too old to know
-  now says so, instead of quietly dropping it.
+- Languages of one extension that use the same language server share one
+  process: a single clangd serves both C and C++, with one index.
+- C and C++ macros are coloured as constants, and a C++ concept as a type.
+- A file stays open in its language server for as long as its tab is
+  open. Switching tabs no longer makes clangd parse a big C++ file again,
+  with its colours gone until it is done.
+- When a slow language server runs out of time colouring a file, the
+  editor asks it again.
+- The status bar keeps a narrower slot for a server's progress, and the
+  items beside it no longer move when the work ends.
 
 ## Fixed
 
-- Moving through a list such as Open Folder or Go to File with the arrow
-  keys scrolls it along, and the choice no longer jumps to the row where
-  the pointer last was.
-- Copilot shows Accept and Reject for a single edit too.
-- Completions no longer open by themselves inside comments; Ctrl+Space
-  still asks for them there.
-- A completion such as `make(chan struct{})` keeps its arguments instead
-  of being cut to `make()`.
-- OpenCode in WSL reaches the editor's tools on Windows.
-- Signing in to OpenCode, and listing its models, no longer hangs when
-  BMEditor was started from a terminal.
-- Listing OpenCode's models no longer leaves an OpenCode service running
-  in the background.
+- Accepting or rejecting an assistant's edit no longer closes a file you
+  had open yourself; only a tab the edit opened closes.
+- Completion in an `#include` line shows file and folder icons.
+- Completions no longer open by themselves inside C and C++ comments.
+- The Explorer's Files switch stays inside a narrow sidebar instead of
+  running over the editor.

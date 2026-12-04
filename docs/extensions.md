@@ -63,6 +63,14 @@ bin/mylsp-darwin-arm64
 `server.install` is shown to the user when the program is missing.
 `server.options` is sent as the server's `initializationOptions`.
 
+Languages of one extension whose `server` is the same (the same command,
+arguments and options) share one process, as clangd serves both C and C++
+with one index (BMEditor 0.1.10).
+
+When the server formats, Shift+Alt+F formats the language's files through
+it, with the tab's indentation. To format on save as well, register
+`formatOnSave` from a frontend script (see below).
+
 ## A debugger
 
 Any program that speaks the Debug Adapter Protocol works. This is how the C
@@ -106,6 +114,23 @@ In `prepare`, `cleanup` and `launch` these are filled in:
 Breakpoints, conditions, stepping, the call stack, variables, values in the
 code and the Debug Console then work as they do for Go.
 
+When the program and its arguments come from your own project model (a
+solution's configuration and startup project), start the session from your
+frontend script with `api.debug.start` instead (BMEditor 0.1.10). Build
+first: `prepare` is skipped.
+
+```ts
+await api.debug.start({
+  adapter: 'gdb', // a debugger of your manifest, by id
+  request: 'launch', // or 'attach'
+  args: { program: '/path/to/app', cwd: '/path/to' }, // the launch request's, as your adapter takes them
+  title: 'app',
+})
+```
+
+It resolves to whether the session started; `api.debug.status()` tells
+whether one is running.
+
 ## Settings
 
 ```json
@@ -143,6 +168,18 @@ New Project then offers "Lua". `template` is a folder in your extension,
 copied into the new project; `{{name}}` in any file becomes the project's
 name. `open` is what opens once it is made, and `detect` tells the editor
 an existing folder is this kind.
+
+When a file name is not enough, `detectIf` looks inside the file (BMEditor
+0.1.10): a folder is this kind when a file at its top that matches `glob`
+holds the text `contains`, in any case. These rules are tried for every
+kind before any kind's `detect`, so a `.sln` of C++ projects is told from
+one of C# projects whichever extension comes first:
+
+```json
+"detectIf": [{ "glob": "*.sln", "contains": "8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942" }]
+```
+
+An older editor ignores `detectIf` and uses `detect` alone.
 
 ## A backend program
 
@@ -281,7 +318,7 @@ export default function activate(api) {
 
 | | |
 |---|---|
-| `api.register({...})` | `panels`, `commands`, `toolbar`, `project`, `keydown`, `shortcuts`, `languages`, `reset` |
+| `api.register({...})` | `panels`, `commands`, `toolbar`, `project`, `keydown`, `shortcuts`, `languages`, `formatOnSave`, `reset` |
 | `api.call(method, params)` | calls your backend; the promise has `cancel()` |
 | `api.on(method, fn)` | hears your backend's notifications; returns an unsubscribe |
 | `api.settings()` | your settings' values, and which secrets are set |
@@ -292,6 +329,8 @@ export default function activate(api) {
 | `api.components.CodeView` | a read-only code view: props `text`, `language` (`sql`, `json`, `plain`) |
 | `api.theme.palette` | the editor's colours, to match them |
 | `api.base` | the URL prefix of your extension's own files, for images |
+| `api.debug` | `start(launch)`, `status()`: a debug session you set up yourself (0.1.10) |
+| `api.lsp` | `request(language, method, params)`, `on(language, method, fn)`: the language server of a language (0.1.10) |
 
 In `register`:
 
@@ -301,9 +340,22 @@ In `register`:
 - `languages` adds to a language of your manifest: `support(tab)` returns a
   CodeMirror extension (highlighting, completion), and `changed` and
   `closed` are called for its tabs.
+- `formatOnSave(tab)` returns whether a tab of your languages is formatted
+  through its language server before it is saved, such as from a setting
+  of yours (0.1.10).
 - `setProblems(key, problems)` puts your diagnostics in Problems and the
   Explorer.
 - `reset` is called when the project closes or another one opens.
+
+`api.lsp` reaches the server that serves one of your languages, for what
+the editor does not do itself. `request` sends one of the server's own
+requests and resolves to its answer; `on` hears a notification the editor
+does not use, and returns what stops it:
+
+```ts
+const header = await api.lsp.request('cpp', 'textDocument/switchSourceHeader', { uri })
+const stop = api.lsp.on('cpp', 'textDocument/inactiveRegions', (params) => greyOut(params))
+```
 
 ### The project's buttons
 
@@ -424,7 +476,7 @@ Installed extensions live in `%AppData%\bmeditor\extensions` on Windows and
 | `languages[].server` | `command`, `install`, `options` |
 | `debuggers[]` | `id`, `label`, `languages`, `command`, `transport`, `install`, `prepare`, `cleanup`, `launch` |
 | `settings[]` | `key`, `label`, `type`, `scope`, `default`, `description` |
-| `projectKinds[]` | `kind`, `label`, `title`, `text`, `folder`, `detect`, `template`, `open`, `settings` |
+| `projectKinds[]` | `kind`, `label`, `title`, `text`, `folder`, `detect`, `detectIf`, `template`, `open`, `settings` |
 | `frontend` | `script`, `style` |
 | `backend` | `command` |
 | `build` | `command`, `output` |
