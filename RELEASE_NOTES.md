@@ -1,47 +1,27 @@
-# BMEditor 0.1.10
-
-## New
-
-- Select several files and folders in the Explorer. Ctrl+click (Cmd+click
-  on macOS) adds a row, and takes it out again when it is already
-  selected; Shift+click selects every row from the last one clicked.
-  Delete removes them all after one question, and dragging one of them
-  moves them all.
-- New Project can put Karpathy's coding guidelines in the project's
-  CLAUDE.md, for every kind of project: think before coding, keep it
-  simple, change only what was asked, and check the work against a goal.
-  They come from andrej-karpathy-skills (MIT).
-- Shift+Alt+F formats any language whose language server formats, with
-  the tab's indentation.
-- For extension writers:
-  - `api.debug.start` starts a debug session with the arguments the
-    extension works out itself, after its own build.
-  - `api.lsp.request` and `api.lsp.on` reach a language's server for its
-    own requests and notifications, such as clangd's switchSourceHeader
-    and inactiveRegions.
-  - `formatOnSave` formats the extension's languages before they are
-    saved.
-  - A project kind's `detectIf` tells a folder by what a file in it holds,
-    such as a `.sln` of C++ projects from one of C# projects.
+# BMEditor 0.1.11
 
 ## Improved
 
-- Languages of one extension that use the same language server share one
-  process: a single clangd serves both C and C++, with one index.
-- C and C++ macros are coloured as constants, and a C++ concept as a type.
-- A file stays open in its language server for as long as its tab is
-  open. Switching tabs no longer makes clangd parse a big C++ file again,
-  with its colours gone until it is done.
-- When a slow language server runs out of time colouring a file, the
-  editor asks it again.
-- The status bar keeps a narrower slot for a server's progress, and the
-  items beside it no longer move when the work ends.
+- Project Settings shows each setting as what it is: an on/off setting as
+  a checkbox, a choice as a dropdown, and a path with buttons to pick a
+  file or a folder. A setting that also has a global value offers Global
+  setting, so the project can always go back to it.
+- Project Settings shows only what the project needs. An extension's
+  settings appear when the project is one of its kinds or holds files of
+  its languages, so a C++ project with C# tools in it gets both. The rest
+  are one click away under Show more, and are saved as they were.
+- A Go project's program to run is picked from a list of its main
+  packages, and the program to debug has a Browse button. A program
+  inside the project is written as `${workspaceFolder}/...`, so the
+  project file works on every checkout.
+- The Go version in the status bar shows only in a Go project or while a
+  Go file is open.
 
 ## Fixed
 
-- Accepting or rejecting an assistant's edit no longer closes a file you
-  had open yourself; only a tab the edit opened closes.
-- Completion in an `#include` line shows file and folder icons.
-- Completions no longer open by themselves inside C and C++ comments.
-- The Explorer's Files switch stays inside a narrow sidebar instead of
-  running over the editor.
+- Opening a dialog closes the editor's Find and Replace panel.
+- In New Project, Enter in the folder picker of a remote window no longer
+  starts a clone into the old location, and Esc closes only the picker,
+  not the dialog behind it.
+- Esc in a list opened from the Extension Manager closes only the list,
+  not the Extension Manager.

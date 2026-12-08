@@ -76,7 +76,8 @@ The window has the usual parts:
 - The **side panel** on the right, for Claude Code and Docker.
 - The **status bar** at the bottom: the git branch, error and warning
   counts, the cursor position, indentation, encoding, line endings and the
-  language. Click any of the last four to change it.
+  language. Click any of the last four to change it. In a Go project, or
+  with a Go file open, it also shows the Go version.
 
 When you forget where something is, press **Ctrl+Shift+P**. The command
 palette lists every command with its shortcut, and you can type to filter.
@@ -180,7 +181,7 @@ leave empty keeps the normal behaviour, so fill in only what you need:
 | Debugger | `gdb-multiarch -i dap`, any program that speaks the Debug Adapter Protocol |
 | Mode | Launch the program, or Attach to one already running |
 | Attach to | `localhost:1234` |
-| Program | `${workspaceFolder}/build/kernel.elf` |
+| Program | `${workspaceFolder}/build/kernel.elf`, or Browse… for it |
 | Build before debugging | `make kernel` |
 
 Attach is how you debug something the editor did not start. QEMU is a good
@@ -317,10 +318,22 @@ its `.bmproj`:
 | Field | |
 |---|---|
 | Name, Kind | |
+| Run (F5): program | for Go, one of the project's main packages, or Automatic |
 | Run (F5): program arguments | quotes group words: `--name "Ada Lovelace"` |
 | Run (F5): environment | one `KEY=value` per line |
 | Debug (F5) | the debugger, mode, attach address, program and build; see Debugging |
 | Extensions' project settings | they win over the same setting in Settings |
+
+Each setting shows as what it is: a checkbox, a dropdown, or a path with
+buttons to pick a file or a folder. A setting that Settings has too offers
+**Global setting**, which leaves it to Settings.
+
+Only what the project needs is shown. An extension's settings appear when
+the project is one of its kinds or holds files of its languages, so a C++
+project with C# tools in it gets both; a Go project leaves out Debug,
+since Delve needs no setup. A setting that already has a value always
+shows. The rest are under **Show more** at the bottom, and are kept as they
+were when you save.
 
 There is also a JSON view of the whole project file, checked when you save.
 

@@ -146,6 +146,22 @@ whether one is running.
   `both`, where the project's value wins.
 - A secret never reaches the window: your backend gets it, your frontend
   script only learns whether it is set.
+- `options` (`[{ "value": "cmake", "label": "CMake" }]`) makes it a
+  dropdown, `style: "switch"` shows a boolean as an On/Off button, and
+  `when` (`{ "system": "make" }`) shows it only while another of your
+  settings has that value.
+
+Settings and Project Settings draw each by its `type`: a boolean as a
+checkbox, a path with buttons to pick a file or a folder (BMEditor 0.1.11
+in Project Settings). A `both` setting there also offers Global setting,
+an empty value that leaves it to Settings.
+
+Project Settings shows your settings only where they belong (0.1.11):
+when the project is one of your `projectKinds`, or holds files of your
+`languages` (their `extensions` and `fileNames`). An extension with
+neither, such as one that adds to the editor itself, is shown in every
+project. A setting that already has a value always shows; the rest are
+under Show more.
 
 ## Project templates
 
@@ -475,7 +491,7 @@ Installed extensions live in `%AppData%\bmeditor\extensions` on Windows and
 | `languages[]` | `id`, `label`, `extensions`, `fileNames`, `icon`, `codicon`, `color`, `lineComment`, `blockComment`, `grammar`, `server` |
 | `languages[].server` | `command`, `install`, `options` |
 | `debuggers[]` | `id`, `label`, `languages`, `command`, `transport`, `install`, `prepare`, `cleanup`, `launch` |
-| `settings[]` | `key`, `label`, `type`, `scope`, `default`, `description` |
+| `settings[]` | `key`, `label`, `type`, `scope`, `default`, `description`, `placeholder`, `options`, `style`, `when` |
 | `projectKinds[]` | `kind`, `label`, `title`, `text`, `folder`, `detect`, `detectIf`, `template`, `open`, `settings` |
 | `frontend` | `script`, `style` |
 | `backend` | `command` |
