@@ -57,6 +57,7 @@ makes it easy to feel at home.
 | | |
 |---|---|
 | [The guide](docs/guide.md) | everything BMEditor does, from your first project to debugging, Claude Code, Docker, settings and shortcuts |
+| [The project file](docs/project-file.md) | every key of a `.bmproj`: run options and profiles, a debugger of your own, extensions' settings |
 | [Working on another machine](docs/remote.md) | WSL, SSH hosts and containers |
 | [Writing extensions](docs/extensions.md) | add a language, a debugger, settings, project templates, panels and commands |
 | [Terms of use](docs/terms.md) | free to use, provided as is |

@@ -130,7 +130,13 @@ that pointed at it.
 - **Shift+F5** stops whatever is running.
 - **Run with Arguments** asks for the arguments once. To keep them, and to
   set environment variables, open Project Settings (Ctrl+Shift+,), where they
-  are saved with the project.
+  are saved with the project. Build flags such as `-tags=desktop` go there
+  too; Run and Debug both build with them.
+- **Run profiles** are other ways to run the same Go project, such as a
+  game's player instead of its editor. Make them in Project Settings with
+  **New** beside Profile, and pick one there or in the Run menu. A profile
+  sets its own program, arguments, build flags and working folder, and adds
+  to the environment; what it leaves empty comes from Default.
 
 Over every test function there are **run test** and **debug test** links,
 and over the file you can run all its tests. In `go.mod` there are links for
@@ -152,11 +158,32 @@ When the program stops:
   led there;
 - the value of each variable is written at the end of its line, and
   hovering a name shows its value;
+- a yellow arrow marks the line the program is on;
 - the **Run and Debug** view on the left has the variables, your watch
-  expressions, the call stack and every breakpoint.
+  expressions and every breakpoint;
+- the **Call Stack** (Ctrl+Alt+C) and **Threads** (Ctrl+Alt+H) windows are
+  in the bottom panel while the session runs.
 
 Step with **F10** (over), **F11** (into) and **Shift+F11** (out), continue
-with **F5**, restart with **Ctrl+Shift+F5**, stop with **Shift+F5**.
+with **F5**, restart with **Ctrl+Shift+F5**, stop with **Shift+F5**. When
+nothing runs yet, F10 and F11 start the program and stop where it begins:
+`main`, `WinMain`, or a script's first line.
+
+The Call Stack lists the frames of the current thread. Frames outside your
+project are folded into **[External Code]**; right-click for Show External
+Code, to copy the stack, or to ask Claude about a frame. Double-click a
+caller to see its line: it gets a green arrow, and the yellow one stays
+where the program is. The Threads window lists every thread, or every
+goroutine in Go, with where it is; double-click one to make it current, and
+the steps move it. While paused, the debug toolbar has the same Thread and
+Frame pickers.
+
+**Just My Code** is on unless you turn it off (Debug: Turn Off Just My
+Code). Steps then go only through your project's code: F11 on a call into
+the standard library steps over it, and a stop shows your line that led
+there. A file outside the folder that you do end up in, such as Go's
+standard library, opens read-only, with a lock on its tab. A frame with no
+source at all, such as assembly, shows a **Source Not Found** page.
 
 The **Debug Console** (Ctrl+Shift+Y) does two jobs. While a Go program
 runs, what you type there is the program's input, so a program that reads
@@ -164,7 +191,8 @@ from stdin works; Ctrl+D ends the input. While it is paused, it evaluates
 expressions in the current frame.
 
 Stuck on a stop? **Debug: Ask Claude about this Stop** hands Claude where
-the program is and what its variables hold.
+the program is and what its variables hold, and **Debug: Ask Claude about
+the Threads** where every thread waits, for deadlocks and leaks.
 
 ### Debugging something other than Go
 
@@ -319,8 +347,11 @@ its `.bmproj`:
 |---|---|
 | Name, Kind | |
 | Run (F5): program | for Go, one of the project's main packages, or Automatic |
+| Run (F5): profile | Default, or a run profile; see Running and testing |
 | Run (F5): program arguments | quotes group words: `--name "Ada Lovelace"` |
+| Run (F5): build flags | `-tags=desktop,production`, for go run and the debugger |
 | Run (F5): environment | one `KEY=value` per line |
+| Run (F5): working folder | a profile's own, such as `${workspaceFolder}/testdata` |
 | Debug (F5) | the debugger, mode, attach address, program and build; see Debugging |
 | Extensions' project settings | they win over the same setting in Settings |
 
@@ -336,6 +367,7 @@ shows. The rest are under **Show more** at the bottom, and are kept as they
 were when you save.
 
 There is also a JSON view of the whole project file, checked when you save.
+[project-file.md](project-file.md) lists every key it can hold.
 
 Settings, recent projects and extensions live in `%AppData%\bmeditor` on
 Windows and `~/.config/bmeditor` on Linux.
@@ -357,6 +389,7 @@ Windows and `~/.config/bmeditor` on Linux.
 | F5 / Shift+F5 | debug / stop |
 | F9 | breakpoint |
 | F10 / F11 / Shift+F11 | step over / into / out |
+| Ctrl+Alt+C / Ctrl+Alt+H | call stack / threads |
 | Ctrl+F5 | run |
 | Ctrl+Shift+B | build |
 | Ctrl+\` | terminal |

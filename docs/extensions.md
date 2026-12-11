@@ -100,6 +100,15 @@ extension adds gdb:
   The project's run arguments and environment are added to it.
 - `transport` is `stdio` (the default) or `tcp`. With `tcp`, write `{port}`
   in `command` and the editor fills in a free port and connects there.
+- `entry` is where F10 and F11 stop a program they start, as a function
+  breakpoint: `Program.Main`, or several, `"WinMain,main"`, of which the
+  program stops on the one it has.
+  Left out, it is `main`, `wmain`, `WinMain` or `wWinMain`. A script
+  debugger with no main writes `"stopOnEntry"`, and so stops on the first
+  line (BMEditor 0.1.12).
+- `stdinArg` names the launch argument your adapter reads the program's
+  standard input from, as Delve's `stdinFrom`. The Debug Console then
+  writes to it; without it the program gets no input (0.1.12).
 
 In `prepare`, `cleanup` and `launch` these are filled in:
 
@@ -334,13 +343,13 @@ export default function activate(api) {
 
 | | |
 |---|---|
-| `api.register({...})` | `panels`, `commands`, `toolbar`, `project`, `keydown`, `shortcuts`, `languages`, `formatOnSave`, `reset` |
+| `api.register({...})` | `panels`, `previews`, `commands`, `toolbar`, `project`, `keydown`, `shortcuts`, `languages`, `formatOnSave`, `reset` |
 | `api.call(method, params)` | calls your backend; the promise has `cancel()` |
 | `api.on(method, fn)` | hears your backend's notifications; returns an unsubscribe |
 | `api.settings()` | your settings' values, and which secrets are set |
 | `api.session` | `tab`, `textOf`, `stateOf`, `dispatchTo`, `activate`, `goto`, `reconfigureLanguage` |
 | `api.ide` | `folder`, `activeId`, `tabs` |
-| `api.ui` | `toast`, `toastFailure`, `failureOf`, `setProblems`, `showPanel`, `activeTab`, `openSettings` |
+| `api.ui` | `toast`, `toastFailure`, `failureOf`, `setProblems`, `showPanel`, `activeTab`, `openSettings`, `previewTab` |
 | `api.paths.relativeTo(root, path)` | |
 | `api.components.CodeView` | a read-only code view: props `text`, `language` (`sql`, `json`, `plain`) |
 | `api.theme.palette` | the editor's colours, to match them |
@@ -351,6 +360,11 @@ export default function activate(api) {
 In `register`:
 
 - `panels` appear in the bottom panel; `busy()` shows a spinner on the tab.
+- `previews` show a tab rendered beside or instead of its text, as the
+  Markdown preview does, with the Source, Split and Preview buttons and
+  Ctrl+Shift+V: `{ id, label, when(tab), component }`, where `when` picks
+  the tabs and the component gets the tab as a prop. `api.ui.previewTab(id,
+  view)` switches a tab to `edit`, `split` or `preview` (0.1.12).
 - `toolbar` is a Vue component in the top bar. It gets a `compact` prop from
   0 to 3 as the window narrows: drop text first, keep the buttons.
 - `languages` adds to a language of your manifest: `support(tab)` returns a
@@ -490,7 +504,7 @@ Installed extensions live in `%AppData%\bmeditor\extensions` on Windows and
 | `engines.bmeditor` | the editor it needs, such as `>=0.1.6`; an older editor lists it but does not load it |
 | `languages[]` | `id`, `label`, `extensions`, `fileNames`, `icon`, `codicon`, `color`, `lineComment`, `blockComment`, `grammar`, `server` |
 | `languages[].server` | `command`, `install`, `options` |
-| `debuggers[]` | `id`, `label`, `languages`, `command`, `transport`, `install`, `prepare`, `cleanup`, `launch` |
+| `debuggers[]` | `id`, `label`, `languages`, `command`, `transport`, `install`, `prepare`, `cleanup`, `launch`, `entry`, `stdinArg` |
 | `settings[]` | `key`, `label`, `type`, `scope`, `default`, `description`, `placeholder`, `options`, `style`, `when` |
 | `projectKinds[]` | `kind`, `label`, `title`, `text`, `folder`, `detect`, `detectIf`, `template`, `open`, `settings` |
 | `frontend` | `script`, `style` |
