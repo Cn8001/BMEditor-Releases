@@ -80,11 +80,21 @@ export const groups: Group[] = [
         title: "Debugger",
         link: guide("debugging"),
         body: [
-          "F5 starts Delve for Go. Breakpoints can have a condition or log a message instead of stopping, and when the program stops, each variable's value is written at the end of its line.",
-          "Other debuggers plug in too: an extension can bring gdb, and Project Settings can attach to something already running, like QEMU.",
+          "F5 starts Delve for Go. Breakpoints can have a condition, log a message, stop on a function by name or stop when a value changes. When the program stops, each variable's value is written at the end of its line.",
+          "A frontend and its backend can be debugged side by side, started together by one F5. Other debuggers plug in too: an extension can bring gdb, and Project Settings can attach to something already running, like QEMU.",
         ],
         keys: [["F5", "Debug"], ["F9", "Breakpoint"], ["F10", "Step over"], ["F11", "Step into"]],
         shots: [{ src: "img/debug.png", label: "Debugging", alt: "A Go program stopped at a breakpoint with variable values written in the code" }],
+      },
+      {
+        id: "profiler",
+        title: "Profiler",
+        link: guide("profiling-where-the-time-goes"),
+        body: [
+          "Press Record, use the program, stop. You see which functions take the time, who calls them and what each thread was doing, with the bottlenecks on top.",
+          "It works through the debugger, so any language with a debugger can be profiled. Save a recording to compare later, or export it for flame graph tools.",
+        ],
+        shots: [{ src: "img/profiler.png", label: "Recording", alt: "The Recording panel with functions sorted by their own time" }],
       },
       {
         id: "docker",

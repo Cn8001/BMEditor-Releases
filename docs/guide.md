@@ -72,7 +72,9 @@ The window has the usual parts:
   them all.
 - The **editor** in the middle, with tabs above and breadcrumbs under them.
 - The **bottom panel** (Ctrl+J): Problems, Output, Terminal and the Debug
-  Console.
+  Console, plus Call Stack, Threads and Recording while debugging. Any of
+  them can float in a window of its own; see
+  [Arranging the panels](#arranging-the-panels).
 - The **side panel** on the right, for Claude Code and Docker.
 - The **status bar** at the bottom: the git branch, error and warning
   counts, the cursor position, indentation, encoding, line endings and the
@@ -90,6 +92,13 @@ palette lists every command with its shortcut, and you can type to filter.
 - **Ctrl+Shift+F** searches every file, and can replace across them.
 - **F12** or **Ctrl+click** goes to a definition. Pressed on the definition
   itself, it shows where it is used. **Shift+F12** lists the usages directly.
+- **Go to Declaration** (in the command palette) goes from a definition to
+  where it is declared, such as from a function in a `.cpp` file to its
+  header. It is there when the file's language server supports it, as
+  clangd does.
+- **Show Type Hierarchy** (in the command palette) lists the classes the one
+  under the cursor derives from and those derived from it. Each level opens
+  with the arrow keys or a click, and Enter goes to the class.
 
 Tabs work as you expect: drag to reorder, middle-click to close, Ctrl+Tab to
 switch. With many files open, the tab you switch to always scrolls into
@@ -194,6 +203,81 @@ Stuck on a stop? **Debug: Ask Claude about this Stop** hands Claude where
 the program is and what its variables hold, and **Debug: Ask Claude about
 the Threads** where every thread waits, for deadlocks and leaks.
 
+### Other ways to stop
+
+- **Function breakpoints**: Debug: Add Function Breakpoint… stops when a
+  function is called. As you type, it suggests the project's functions;
+  pick one and the debugger stops on its first line.
+- **Break when a value changes**: right-click a variable or a watch while
+  paused, or click the button that shows when you hover it. You can stop
+  when it is written, read, or either. Not every debugger can do this; the
+  menu says so when yours cannot.
+
+These show up when the debugger supports them.
+
+### Profiling: where the time goes
+
+The **Recording** panel is a profiler. It answers "what is slow?" and
+"what runs when I click this?". It works through the debugger, so any
+language with a debugger can be profiled.
+
+1. Start debugging, then press **Record** in the Recording panel (or
+   Debug: Record What Runs).
+2. Do the thing in the program.
+3. Press the button again to stop.
+
+The editor pauses the program many times a second for a moment and notes
+every thread's stack. You get a **Calls** tree of who called what, a
+**Functions** list sorted by **Self**, the time spent in a function's own
+code, so the slow ones are on top, and a **Threads** list with what each
+thread ran and when it started. Click a row to open its line. Times are
+estimates: the more samples, the closer.
+
+A program does plenty of work while it waits, such as timers and polling.
+Press **Idle baseline** and leave it alone for a few seconds first; that
+work is then left out of the next recording.
+
+Some more:
+
+- The checklist button records only the sessions and threads you pick.
+  Fewer threads hold the program for less.
+- Export saves a recording in the project, to open again later with the
+  folder button, or as folded stacks for flame graph tools such as
+  speedscope.
+- Over each function the editor shows **callers**, its time in the last
+  recording, and **count calls**, which counts each call and where it came
+  from. Counting stops the program briefly on every call, so leave it off
+  for functions called thousands of times a second.
+- If a sample holds the program longer than three seconds, for example
+  while the debugger loads symbols, the recording stops and tells you why,
+  so the program does not freeze.
+
+### Several programs at once
+
+A frontend and its backend, or a server and its client, often need to be
+debugged together. In **Project Settings, Debug launches**, add a launch
+for each program (a language's debugger, or a debugger command, with a
+run profile), then a **compound** that ticks them, and set **F5 starts** to
+the compound. F5 then starts them side by side. **Debug: Start…** starts
+any one of them next to what is already running.
+
+The debug toolbar has a session picker while more than one runs. Variables,
+watches and the Debug Console show the session picked there, and a session
+that stops comes forward by itself. Threads lists the threads of every
+paused session, with a Session column; double-click one to switch to it.
+**Shift+F5** stops them all, and the button next to the picker stops just
+the one shown.
+
+### Arranging the panels
+
+Every panel in the bottom panel can float. Click **Float in a Window** at
+the right of its bar, and it opens over the editor; move it by its title
+and resize it from a corner. Drag its tab onto another window to put them
+together, or onto the bottom panel to dock it again. A floating window can
+be hidden and comes back with its tab or its shortcut. With the terminal
+floating, Ctrl+` opens and closes it with the bottom panel. Drag the bottom
+panel's tabs to reorder them. The layout is kept for next time.
+
 ### Debugging something other than Go
 
 Out of the box, F5 debugs Go. Other languages get a debugger from an
@@ -217,6 +301,11 @@ example: start it with `-s -S` in the terminal, and it waits for a debugger
 on port 1234. Set Mode to Attach, Attach to `localhost:1234`, Program to
 your ELF file with its symbols, and press F5. A gdbserver on a board works
 the same way.
+
+These fields are used by F5, F10 and every Debug button. To keep more than
+one setup, such as one for the kernel and one for a tool next to it, add
+them as named launches instead; see
+[Several programs at once](#several-programs-at-once).
 
 ## Git, the light way
 
@@ -271,9 +360,11 @@ There are a few ways to hand Claude something:
 Claude can also work the editor itself. In Settings, under Claude Code, turn
 on **Let Claude Code use the debugger** and **Let Claude Code use Docker**,
 then restart Claude in its panel. Claude can then set breakpoints, start and
-step a session and read variables, or run docker commands in your project,
-and you watch every step happen in the editor. Claude Code still asks your
-permission before it uses these tools.
+step a session, read variables, record what the program runs and break on
+a function or a value, or run docker commands in your project, and you
+watch every step happen in the editor. Claude can also read the Output
+panel and change the project's settings the way Project Settings does.
+Claude Code still asks your permission before it uses these tools.
 
 ## Docker
 

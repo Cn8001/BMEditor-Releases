@@ -7,11 +7,11 @@
 <p align="center"><a href="https://cn8001.github.io/BMEditor-Releases/">Website</a></p>
 
 BMEditor is a desktop code editor that is ready to work as soon as it opens.
-Claude Code, Docker, a debugger, a terminal and live previews for Markdown,
-HTML and OpenAPI are part of the editor itself, so there is nothing to find
-or set up first. Go support is built in, and other languages can be added
-through extensions. The layout and keyboard shortcuts follow VS Code, which
-makes it easy to feel at home.
+Claude Code, Docker, a debugger with a profiler, a terminal and live
+previews for Markdown, HTML and OpenAPI are part of the editor itself, so
+there is nothing to find or set up first. Go support is built in, and
+other languages can be added through extensions. The layout and keyboard
+shortcuts follow VS Code, which makes it easy to feel at home.
 
 ## What comes with it
 
@@ -19,9 +19,15 @@ makes it easy to feel at home.
   keep what you like. Select some code and press Ctrl+Alt+K to ask about it.
   If you allow it in Settings, Claude can also use the debugger and Docker.
 - **A debugger** on F5, with Delve for Go. Breakpoints can have conditions or
-  just log a message, and you see each variable's value right in the code.
-  Other debuggers plug in too: an extension can bring gdb, and Project
-  Settings can attach to something already running, like QEMU.
+  just log a message, stop on a function, or stop when a value changes, and
+  you see each variable's value right in the code. Several programs can be
+  debugged side by side. Other debuggers plug in too: an extension can bring
+  gdb, and Project Settings can attach to something already running, like
+  QEMU.
+- **A profiler** on top of the debugger. Record while you use the program
+  and see which functions take the time, who calls them and what each
+  thread does. Recordings can be saved and opened again, or exported for
+  flame graph tools.
 - **Docker** next to your code: containers by compose project, logs, a shell
   inside them, and compose up and down.
 - **Previews** that follow your typing: Markdown, HTML pages, and OpenAPI or
@@ -56,8 +62,8 @@ makes it easy to feel at home.
 
 | | |
 |---|---|
-| [The guide](docs/guide.md) | everything BMEditor does, from your first project to debugging, Claude Code, Docker, settings and shortcuts |
-| [The project file](docs/project-file.md) | every key of a `.bmproj`: run options and profiles, a debugger of your own, extensions' settings |
+| [The guide](docs/guide.md) | everything BMEditor does, from your first project to debugging, profiling, Claude Code, Docker, settings and shortcuts |
+| [The project file](docs/project-file.md) | every key of a `.bmproj`: run options and profiles, a debugger of your own, debug launches and compounds, extensions' settings |
 | [Working on another machine](docs/remote.md) | WSL, SSH hosts and containers |
 | [Writing extensions](docs/extensions.md) | add a language, a debugger, settings, project templates, panels and commands |
 | [Terms of use](docs/terms.md) | free to use, provided as is |

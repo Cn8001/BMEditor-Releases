@@ -44,7 +44,7 @@ field keeps the editor's normal behaviour.
 | `name` | the project's name, at most 64 characters; spaces are fine |
 | `kind` | `go`, `empty`, or a kind an extension adds, such as `cpp`. A kind no installed extension knows opens as `empty` |
 | `run` | how Run (Ctrl+F5) and Debug (F5) start the program; see below |
-| `debug` | a debugger of your own instead of the language's; see below |
+| `debug` | a debugger of your own instead of the language's, and named launches; see below |
 | `settings` | extensions' settings for this project; see below |
 
 ## run
@@ -98,6 +98,41 @@ a board with gdbserver.
 }
 ```
 
+### Launches and compounds
+
+To keep several ways to debug, or to debug two programs at once, name them
+(BMEditor 0.2.0). In Project Settings they are under **Debug launches**.
+
+| Key | |
+|---|---|
+| `launches` | named ways to debug; see below |
+| `compounds` | groups of launches that start side by side: `{ "name": ..., "launches": [names] }` |
+| `start` | the launch or compound F5 starts, by name. Empty uses the fields above |
+
+A launch has a `name` and the same keys as `debug` itself (`command`,
+`mode`, `target`, `program`, `prepare`), plus:
+
+| Key | |
+|---|---|
+| `language` | which language's debugger to start when there is no `command`: `go` for Delve, or a language an extension debugs |
+| `profile` | the run profile it takes its program, arguments and environment from |
+
+```json
+"debug": {
+  "launches": [
+    { "name": "Server", "language": "go", "profile": "Server" },
+    { "name": "Client", "language": "go", "profile": "Client" }
+  ],
+  "compounds": [
+    { "name": "Server and client", "launches": ["Server", "Client"] }
+  ],
+  "start": "Server and client"
+}
+```
+
+Names are unique across launches and compounds, at most 64 characters.
+**Debug: Start…** in the command palette starts any of them.
+
 ## settings
 
 Extensions' settings for this project, by `extension.key`, every value a
@@ -118,8 +153,11 @@ slashes.
 Every key is checked: one that is misspelt or unknown is an error, not
 ignored. So are a `program` outside the project, an unclosed quote in
 `args` or `buildFlags`, an `env` entry that is not `KEY=value`, two
-profiles with the same name, and a `profile` that names none of them. The
-Code view says which, and nothing is saved until it is fixed.
+profiles with the same name, and a `profile` that names none of them. For
+debug launches: a launch with neither `command` nor `language`, a compound
+that names a launch that does not exist or names one twice, and a `start`
+that names nothing. The Code view says which, and nothing is saved until
+it is fixed.
 
 ## Not in this file
 

@@ -138,7 +138,8 @@ await api.debug.start({
 ```
 
 It resolves to whether the session started; `api.debug.status()` tells
-whether one is running.
+whether one is running. With several sessions it is the one shown in the
+debug toolbar (0.2.0).
 
 ## Settings
 
@@ -347,9 +348,9 @@ export default function activate(api) {
 | `api.call(method, params)` | calls your backend; the promise has `cancel()` |
 | `api.on(method, fn)` | hears your backend's notifications; returns an unsubscribe |
 | `api.settings()` | your settings' values, and which secrets are set |
-| `api.session` | `tab`, `textOf`, `stateOf`, `dispatchTo`, `activate`, `goto`, `reconfigureLanguage` |
+| `api.session` | `tab`, `textOf`, `stateOf`, `dispatchTo`, `activate`, `goto`, `reconfigureLanguage`, `openFile`, `renamed`, `close` |
 | `api.ide` | `folder`, `activeId`, `tabs` |
-| `api.ui` | `toast`, `toastFailure`, `failureOf`, `setProblems`, `showPanel`, `activeTab`, `openSettings`, `previewTab` |
+| `api.ui` | `toast`, `toastFailure`, `failureOf`, `setProblems`, `showPanel`, `activeTab`, `openSettings`, `previewTab`, `prompt`, `ask` |
 | `api.paths.relativeTo(root, path)` | |
 | `api.components.CodeView` | a read-only code view: props `text`, `language` (`sql`, `json`, `plain`) |
 | `api.theme.palette` | the editor's colours, to match them |
@@ -360,6 +361,7 @@ export default function activate(api) {
 In `register`:
 
 - `panels` appear in the bottom panel; `busy()` shows a spinner on the tab.
+  Like the editor's own, they can float in a window (0.2.0).
 - `previews` show a tab rendered beside or instead of its text, as the
   Markdown preview does, with the Source, Split and Preview buttons and
   Ctrl+Shift+V: `{ id, label, when(tab), component }`, where `when` picks
@@ -376,6 +378,13 @@ In `register`:
 - `setProblems(key, problems)` puts your diagnostics in Problems and the
   Explorer.
 - `reset` is called when the project closes or another one opens.
+
+An extension with a tree of its own, as a Solution Explorer, asks as the
+Explorer does (0.2.0): `api.ui.prompt({ title, placeholder, value })`
+answers the name typed, or null; `api.ui.ask({ title, message, actions })`
+answers the id of the button pressed, or null. After it moves a file on
+disk, `api.session.renamed(from, to)` moves the tabs on it; before it
+deletes one, `api.session.close(id)` closes its tab.
 
 `api.lsp` reaches the server that serves one of your languages, for what
 the editor does not do itself. `request` sends one of the server's own
