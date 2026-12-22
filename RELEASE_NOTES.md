@@ -1,78 +1,54 @@
-# BMEditor 0.2.0
+# BMEditor 0.2.1
 
-This one closes the 0.1 family. The 0.1 releases made BMEditor an editor
-you can work in every day. 0.2 starts with a debugger that does more than
-stop: a profiler that shows where the time goes and what runs,
-breakpoints on functions and on values, and two programs debugged side by
-side.
+The Go debugger grows up. It used to start a program and step through it;
+now it also attaches to one that runs already, calls its functions, opens
+core dumps and reaches a Delve on another machine. Go programs can be
+profiled without stopping them, and PDFs open in the editor.
 
 ## New
 
-- A profiler, built on the debugger, so it works with any language that
-  has one. Press Record in the Recording panel (or Debug: Record What
-  Runs), use the program, then stop. You get a call tree, the functions
-  sorted by their own time so the bottlenecks come first, and the threads
-  with what each ran and when it started. It also answers "what runs when
-  I click this?". Record the program while it sits idle first, and that
-  work is left out of the next recording.
-  - Export a recording to a file and open it again later, or export it as
-    folded stacks for flame graph tools such as speedscope.
-  - Pick the sessions and threads to record, when you only care about a
-    few.
-  - Over each function the editor shows who calls it, its time in the last
-    recording, and on request how many times it is called and from where.
-- Function breakpoints. Debug: Add Function Breakpoint… suggests the
-  project's functions as you type, so you do not have to spell a name the
-  way the debugger wants it.
-- Break when a value changes. Right-click a variable or a watch, or use
-  the button that shows on hover, to stop when it is written, read or
-  touched.
-- Several debug sessions at once. Name launches and group them as
-  compounds in Project Settings, and F5 starts them together. Stop ends
-  them all, and each one can also be stopped alone. Threads and Call Stack
-  show every session, and a stop brings its session forward.
-- Floating panels. Any bottom panel, including the debugger's and those
-  extensions add, can float in its own window over the editor. Drop a tab
-  on another window to join them. A window can be hidden and brought back,
-  and the layout is kept.
-- Go to Declaration and Show Type Hierarchy, when the language server
+- Attach to a running Go program. Debug: Attach to a Running Go Program…
+  lists them, or waits for one to start. **Shift+F5** detaches and leaves
+  the program running.
+- Call a function of the paused program with `call double(21)` in the Debug
+  Console, or Debug: Call Function….
+- Set a variable's value with a double click, stop only on some of a
+  breakpoint's hits (`== 5`, `> 5`, `% 5`), and see a panic's message and
+  stack in the Debug Console. The first two work with any debugger that
   offers them.
-- Claude Code can read the Output panel and the Debug Console, change the
-  project's settings, record a program, set function and value
-  breakpoints, and pick which debug session it works on.
-- For extension writers: `api.ui.prompt` and `api.ui.ask` for an
-  extension's own tree, and `api.session.renamed` and `api.session.close`
-  to keep tabs in step when it moves or deletes files.
+- Go profiles. A profile link over tests and benchmarks, and Go: Profile
+  Running Program… for one that serves `net/http/pprof`, show CPU time,
+  memory, goroutines, blocking or lock contention in the Recording panel.
+  The program is not paused for it. pprof files can be opened and saved.
+- Debug a Go binary that is built already, or open a core dump to look at
+  its goroutines, stacks and variables.
+- Connect to a Delve that runs on another machine. The editor finds your
+  sources by itself.
+- Goroutines… in the Threads panel hides the runtime's own goroutines,
+  filters them by place, or names them by their pprof labels.
+- Extended Go debugging, a setting that is off by default, adds three more
+  to programs started with F5: write a core dump, jump to another line of
+  the function, and list the goroutines waiting on a channel. A program you
+  attached to has them already.
+- A Go launch can also debug the programs it starts.
+- PDFs open in the editor, up to 256 MB. Zoom with Ctrl+wheel, fit the
+  page to the pane, and select and copy text. Scripts inside a PDF never
+  run.
+- The Debug button has a menu to pick the launch F5 starts, as Run has for
+  its profiles, and the button in Run and Debug names what it will start.
+- Find in a file shows how many matches there are and which one you are on.
+- **Ctrl+K Ctrl+C** comments the selected lines and **Ctrl+K Ctrl+U**
+  uncomments them.
 
 ## Improved
 
-- Search in all files is much faster on large projects: 224k files went
-  from 22 seconds to under 5 on Windows. Results show as they are found,
-  a new search cancels the old one, and a progress bar shows how far it
-  got.
-- Variables load when you open them, and long lists scroll smoothly, so a
-  map or slice with thousands of items opens at once.
-- Completion inserts a macro's parameters with Tab between them, shows a
-  constructor as a call, and asks the server again as you type when its
-  list was cut short.
-- The signature hint has buttons to switch between overloads.
-- F5, F10 and the Debug buttons use the project's own debugger when the
-  project file names one.
-- The bottom panel's tabs can be reordered, and the order is kept.
+- A text file over 8 MB can be opened, up to 256 MB: the editor says how
+  large it is and asks first, where it used to call the file binary.
+- A file keeps its scroll position when you switch tabs, and so does the
+  Markdown preview.
+- Long lines in a Markdown preview's code block scroll sideways.
 
-## Fixed
+## Changed
 
-- A recording no longer freezes a program that loads a lot of symbols.
-  A sample that holds the program over three seconds ends the recording
-  and says why.
-- Recording no longer stops the program when the debugger reports the
-  pause as an exception.
-- Ctrl+click while the language server is still starting no longer opens
-  every queued click at once later.
-- Clicking an `#include` opens the header.
-- Git no longer fails on files inside a submodule.
-- A hover with both docs and an error scrolls instead of spilling out of
-  its box.
-- A long path in a toast's title wraps instead of running out of it.
-- Deleting files asks with a plain confirm dialog, without a filter box.
-- The terminal's selection is easier to see.
+- Stop on an attached program now detaches, for every debugger, C and C++
+  too. Debug: End the Attached Program… ends it.

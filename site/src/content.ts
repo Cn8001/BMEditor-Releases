@@ -62,7 +62,7 @@ export const groups: Group[] = [
         link: guide("previews"),
         body: [
           "Markdown, HTML pages and OpenAPI or Swagger specs rendered beside the source or instead of it, updating as you type.",
-          "HTML runs in a sandbox that keeps its scripts away from the editor; specs are drawn by Swagger UI.",
+          "HTML runs in a sandbox that keeps its scripts away from the editor; specs are drawn by Swagger UI. PDFs open in the editor too, with zoom and selectable text, and their scripts never run.",
         ],
         keys: [["Ctrl+Shift+V", "Toggle the preview"]],
         shots: [
@@ -81,6 +81,7 @@ export const groups: Group[] = [
         link: guide("debugging"),
         body: [
           "F5 starts Delve for Go. Breakpoints can have a condition, log a message, stop on a function by name or stop when a value changes. When the program stops, each variable's value is written at the end of its line.",
+          "In Go, attach to a program that runs already, call its functions while it is paused, open a core dump, or connect to a Delve on another machine. Detach, and the program runs on.",
           "A frontend and its backend can be debugged side by side, started together by one F5. Other debuggers plug in too: the C/C++ extension brings GDB and LLDB, and Project Settings can attach to something already running, like QEMU.",
         ],
         keys: [["F5", "Debug"], ["F9", "Breakpoint"], ["F10", "Step over"], ["F11", "Step into"]],
@@ -93,6 +94,7 @@ export const groups: Group[] = [
         body: [
           "Press Record, use the program, stop. You see which functions take the time, who calls them and what each thread was doing, with the bottlenecks on top.",
           "It works through the debugger, so any language with a debugger can be profiled. Save a recording to compare later, or export it for flame graph tools.",
+          "Go has pprof profiles as well: CPU, memory and lock contention of a test, a benchmark or a live program, without pausing it.",
         ],
         shots: [{ src: "img/profiler.png", label: "Recording", alt: "The Recording panel with functions sorted by their own time" }],
       },

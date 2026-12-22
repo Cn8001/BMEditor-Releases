@@ -20,8 +20,10 @@ shortcuts follow VS Code, which makes it easy to feel at home.
   If you allow it in Settings, Claude can also use the debugger and Docker.
 - **A debugger** on F5, with Delve for Go. Breakpoints can have conditions or
   just log a message, stop on a function, or stop when a value changes, and
-  you see each variable's value right in the code. Several programs can be
-  debugged side by side. Other debuggers plug in too: the C/C++ extension
+  you see each variable's value right in the code. It can also attach to a Go
+  program that runs already, call its functions, open its core dump, or
+  reach a Delve on another machine. Several programs can be debugged side by
+  side. Other debuggers plug in too: the C/C++ extension
   brings GDB and LLDB, and Project Settings can attach to something already
   running, like QEMU.
 - **A profiler** on top of the debugger. Record while you use the program
@@ -31,7 +33,7 @@ shortcuts follow VS Code, which makes it easy to feel at home.
 - **Docker** next to your code: containers by compose project, logs, a shell
   inside them, and compose up and down.
 - **Previews** that follow your typing: Markdown, HTML pages, and OpenAPI or
-  Swagger specs through Swagger UI.
+  Swagger specs through Swagger UI. PDFs open in the editor too.
 - **Go** without setup: gopls, completion that adds the imports, errors as
   you type, rename, quick fixes, formatting on save, and run, build, test and
   vet.

@@ -510,6 +510,10 @@ it. Use the buttons at the top right of the editor, or **Ctrl+Shift+V**:
 
 All three update as you type.
 
+A **PDF** opens as its pages, up to 256 MB. Ctrl+wheel zooms, and a button
+fits the page to the pane. Text can be selected and copied. Scripts inside
+the PDF never run, and its links and form fields do nothing.
+
 ## Extensions
 
 Other languages and tools come as extensions. Open **Extensions**
@@ -596,7 +600,8 @@ Windows and `~/.config/bmeditor` on Linux.
 | Shift+Alt+F | format |
 | Ctrl+D | select the next match too |
 | Alt+Up / Alt+Down | move the line |
-| Ctrl+/ | comment |
+| Ctrl+/ | comment, or uncomment |
+| Ctrl+K Ctrl+C / Ctrl+K Ctrl+U | comment / uncomment |
 | F5 / Shift+F5 | debug / stop |
 | F9 | breakpoint |
 | F10 / F11 / Shift+F11 | step over / into / out |
