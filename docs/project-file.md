@@ -143,7 +143,9 @@ extension's LLDB, `program` is enough to find it, while one copy of it runs:
 
 With `"language": "go"`, `program` is the running program's name or full
 path. The launch asks which one when several run, and waits for it to start
-when none does. Without `program` it lists the Go programs that run.
+when none does. Without `program` it lists the Go programs that run. With a
+`target`, such as `localhost:2345`, it connects to a Delve that already runs
+there (`dlv --headless`).
 
 A launch with `"language": "go"` also takes:
 

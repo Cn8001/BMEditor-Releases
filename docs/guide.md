@@ -301,6 +301,27 @@ too, use Debug: End the Attached Program….
   only to programs it started; the editor then shows the command that
   allows it.
 
+### Debugging Go on another machine
+
+Start the program there under a headless Delve:
+
+```
+dlv exec ./app --headless --accept-multiclient --listen=127.0.0.1:2345
+```
+
+then use **Debug: Connect to a Running Delve…** and give its address.
+**Shift+F5** removes your breakpoints and leaves the program running. A
+Delve started without `--accept-multiclient` serves one session only, and a
+program it started ends with it; the editor says so when it connects.
+
+The editor finds the program's sources in your project by itself. If your
+breakpoints stay hollow, add a Go launch in Project Settings that says
+which folder here is which folder there.
+
+Delve's port has no password, and whoever reaches it can run anything as
+that user. Keep it on `127.0.0.1` and reach it through SSH:
+`ssh -L 2345:127.0.0.1:2345 host`.
+
 ### More ways to debug Go
 
 - **Debug: Debug a Go Binary…** debugs a program that is built already,
