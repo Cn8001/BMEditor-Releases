@@ -252,6 +252,24 @@ Some more:
   while the debugger loads symbols, the recording stops and tells you why,
   so the program does not freeze.
 
+### Attaching to a running Go program
+
+**Attach to Process…** in the Run and Debug view (or Debug: Attach to a
+Running Go Program…) lists the Go programs that run, those with the most
+debug information first. Pick one and debug it as if F5 had started it.
+**Wait for a Program to Start…**, at the end of the list, attaches to the
+next program that starts with the name you give.
+
+**Shift+F5** detaches: the program runs on without the debugger. To end it
+too, use Debug: End the Attached Program….
+
+- Build the program with `go build -gcflags='all=-N -l'` to see every
+  variable. `go run` leaves the debug information out, so a program
+  started with it cannot be debugged this way.
+- On Linux the system may refuse. Many distributions let a debugger attach
+  only to programs it started; the editor then shows the command that
+  allows it.
+
 ### Several programs at once
 
 A frontend and its backend, or a server and its client, often need to be

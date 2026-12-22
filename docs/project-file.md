@@ -141,6 +141,10 @@ extension's LLDB, `program` is enough to find it, while one copy of it runs:
 }
 ```
 
+With `"language": "go"`, `program` is the running program's name or full
+path. The launch asks which one when several run, and waits for it to start
+when none does. Without `program` it lists the Go programs that run.
+
 Use `language` here rather than `"command": "lldb-dap"`: a command of your
 own starts the debugger without what the extension sets up for it.
 
