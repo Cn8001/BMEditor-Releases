@@ -279,7 +279,8 @@ not count. Memory is estimated from a sample of the allocations.
   then finishes the call. A function the program never uses is not in the
   build and cannot be called.
 - When a call does not come back, **Pause** interrupts it in a program you
-  attached to. In one started with F5, only Stop does.
+  attached to. In one started with F5 it does so with extended Go debugging
+  on (see below); without it, only Stop ends the call.
 - Right-click a breakpoint, **Hit count…**, to stop only on some of its
   hits: `== 5` on the fifth, `> 5` on each after it, `% 5` on every fifth.
 
@@ -338,6 +339,27 @@ that user. Keep it on `127.0.0.1` and reach it through SSH:
   do, such as `dlv examinemem` to read memory.
 - A Go launch in Project Settings can also debug the programs it starts.
   Give a regular expression for their command lines.
+
+### Extended Go debugging
+
+These need Delve in its server mode. A program you attached to has it
+already. For programs started with F5, turn on **Extended Go debugging** in
+Settings, or accept when the editor offers it.
+
+- **Debug: Write a Core Dump…** saves the paused program's memory to a file
+  that Open Go Core Dump… opens. The file holds everything the program had
+  in memory, passwords included, and can be gigabytes. The program waits
+  until it is written; the toolbar shows how far it is and cancels it.
+- Right-click a line number's margin, **Jump Here Without Running the Lines
+  Between**, or use **Debug: Jump to Cursor**, to go on from another line of
+  the function the program is paused in. It needs Delve 1.27.2. Go works
+  some values out as it builds, so a variable can still get the value the
+  skipped lines would have led to. A jump from or to the `func` line is
+  refused, as it would crash the program.
+- Right-click a channel under Variables, **Show Goroutines Waiting on It**,
+  to list them in the Threads panel.
+
+A launch that also debugs the programs it starts does not use this mode.
 
 ### Several programs at once
 
