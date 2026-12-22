@@ -130,6 +130,20 @@ A launch has a `name` and the same keys as `debug` itself (`command`,
 }
 ```
 
+A launch can attach to a program that is already running. With the C/C++
+extension's LLDB, `program` is enough to find it, while one copy of it runs:
+
+```json
+"debug": {
+  "launches": [
+    { "name": "Attach", "language": "cpp", "mode": "attach", "program": "C:/Games/Editor.exe" }
+  ]
+}
+```
+
+Use `language` here rather than `"command": "lldb-dap"`: a command of your
+own starts the debugger without what the extension sets up for it.
+
 Names are unique across launches and compounds, at most 64 characters.
 **Debug: Start…** in the command palette starts any of them.
 

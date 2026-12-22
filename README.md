@@ -21,9 +21,9 @@ shortcuts follow VS Code, which makes it easy to feel at home.
 - **A debugger** on F5, with Delve for Go. Breakpoints can have conditions or
   just log a message, stop on a function, or stop when a value changes, and
   you see each variable's value right in the code. Several programs can be
-  debugged side by side. Other debuggers plug in too: an extension can bring
-  gdb, and Project Settings can attach to something already running, like
-  QEMU.
+  debugged side by side. Other debuggers plug in too: the C/C++ extension
+  brings GDB and LLDB, and Project Settings can attach to something already
+  running, like QEMU.
 - **A profiler** on top of the debugger. Record while you use the program
   and see which functions take the time, who calls them and what each
   thread does. Recordings can be saved and opened again, or exported for

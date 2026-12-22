@@ -281,9 +281,11 @@ panel's tabs to reorder them. The layout is kept for next time.
 ### Debugging something other than Go
 
 Out of the box, F5 debugs Go. Other languages get a debugger from an
-extension. A C extension with gdb, for instance, compiles the `.c` file you
-are in with debug info, runs it under gdb, and deletes the binary
-afterwards.
+extension. The C/C++ extension, for instance, builds your solution, CMake or
+Makefile project and debugs its startup project with GDB or LLDB. In a very
+large program LLDB reads debug symbols as they are needed and looks for a
+breakpoint only in the module its file is built into, where it can tell;
+the extension's settings change that.
 
 For anything else, open **Project Settings, Debug (F5)**. Every field you
 leave empty keeps the normal behaviour, so fill in only what you need:
@@ -301,6 +303,11 @@ example: start it with `-s -S` in the terminal, and it waits for a debugger
 on port 1234. Set Mode to Attach, Attach to `localhost:1234`, Program to
 your ELF file with its symbols, and press F5. A gdbserver on a board works
 the same way.
+
+LLDB can also attach to a program already running on your machine by its
+name: add a launch with the language `cpp`, Mode Attach and the program's
+path, and leave Attach to empty. One copy of it has to be running.
+[project-file.md](project-file.md#launches-and-compounds) has an example.
 
 These fields are used by F5, F10 and every Debug button. To keep more than
 one setup, such as one for the kernel and one for a tool next to it, add
@@ -408,6 +415,10 @@ it again from the same place.
 
 First-party extensions are in
 [BMEditorExtensions](https://github.com/Cn8001/BMEditorExtensions).
+
+Some views can leave the editor's window. The C/C++ extension's Solution
+Explorer sits beside the files, or in a window of its own that you can keep
+on another screen: turn that on in **Settings**, on the extension's page.
 
 An extension can add a language with its highlighting and language server, a
 debugger, settings, project templates, and panels and commands of its own.
