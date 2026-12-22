@@ -252,6 +252,23 @@ Some more:
   while the debugger loads symbols, the recording stops and tells you why,
   so the program does not freeze.
 
+### Go profiles
+
+Go can profile itself, without a debugger and without pausing. That is
+more exact than a recording, and the result shows in the same panel.
+
+- **profile**, over a test or benchmark, runs it and takes one profile:
+  CPU, memory, blocking or lock contention. Nothing is left in the project.
+- **Go: Profile a Running Program…** asks a program that imports
+  `net/http/pprof` for a profile: CPU for as long as you say, memory in
+  use, allocations, goroutines, blocking or lock contention.
+- **Go: Open a Profile…** opens a file that Go or another tool wrote. The
+  save button writes one that `go tool pprof` reads.
+
+The line under the list says what the numbers are. CPU time is not time on
+the clock: two busy cores add up to two seconds a second, and waiting does
+not count. Memory is estimated from a sample of the allocations.
+
 ### Changing the paused program
 
 - Double-click a variable (or right-click it, **Set Value…**) to give it a
