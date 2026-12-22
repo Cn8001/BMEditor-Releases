@@ -252,6 +252,20 @@ Some more:
   while the debugger loads symbols, the recording stops and tells you why,
   so the program does not freeze.
 
+### Changing the paused program
+
+- Double-click a variable (or right-click it, **Set Value…**) to give it a
+  new value.
+- In a Go program, `call double(21)` in the Debug Console, or Debug: Call
+  Function…, calls a function of the program from the top frame. Every
+  goroutine runs until it returns, so it can reach a breakpoint; Continue
+  then finishes the call. A function the program never uses is not in the
+  build and cannot be called.
+- When a call does not come back, **Pause** interrupts it in a program you
+  attached to. In one started with F5, only Stop does.
+- Right-click a breakpoint, **Hit count…**, to stop only on some of its
+  hits: `== 5` on the fifth, `> 5` on each after it, `% 5` on every fifth.
+
 ### Attaching to a running Go program
 
 **Attach to Process…** in the Run and Debug view (or Debug: Attach to a
