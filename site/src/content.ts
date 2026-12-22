@@ -81,7 +81,7 @@ export const groups: Group[] = [
         link: guide("debugging"),
         body: [
           "F5 starts Delve for Go. Breakpoints can have a condition, log a message, stop on a function by name or stop when a value changes. When the program stops, each variable's value is written at the end of its line.",
-          "A frontend and its backend can be debugged side by side, started together by one F5. Other debuggers plug in too: an extension can bring gdb, and Project Settings can attach to something already running, like QEMU.",
+          "A frontend and its backend can be debugged side by side, started together by one F5. Other debuggers plug in too: the C/C++ extension brings GDB and LLDB, and Project Settings can attach to something already running, like QEMU.",
         ],
         keys: [["F5", "Debug"], ["F9", "Breakpoint"], ["F10", "Step over"], ["F11", "Step into"]],
         shots: [{ src: "img/debug.png", label: "Debugging", alt: "A Go program stopped at a breakpoint with variable values written in the code" }],
