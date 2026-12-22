@@ -284,6 +284,23 @@ too, use Debug: End the Attached Program….
   only to programs it started; the editor then shows the command that
   allows it.
 
+### More ways to debug Go
+
+- **Debug: Debug a Go Binary…** debugs a program that is built already,
+  with the arguments and environment of the project's run profile.
+- **Debug: Open Go Core Dump…** shows a program as a core dump kept it: its
+  goroutines, stacks and variables. It asks for the dump, then for the
+  program that made it. Nothing runs, so there is no stepping and no
+  calling.
+- **Goroutines…** in the Threads panel hides the runtime's own goroutines,
+  lists only those at a place in your code, or names them by their pprof
+  labels. It stays for later sessions.
+- A result with fields or elements opens in the Debug Console while the
+  program stays at that stop. `dlv help` there lists what else Delve can
+  do, such as `dlv examinemem` to read memory.
+- A Go launch in Project Settings can also debug the programs it starts.
+  Give a regular expression for their command lines.
+
 ### Several programs at once
 
 A frontend and its backend, or a server and its client, often need to be

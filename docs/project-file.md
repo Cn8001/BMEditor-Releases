@@ -145,6 +145,14 @@ With `"language": "go"`, `program` is the running program's name or full
 path. The launch asks which one when several run, and waits for it to start
 when none does. Without `program` it lists the Go programs that run.
 
+A launch with `"language": "go"` also takes:
+
+| Key | |
+|---|---|
+| `program` | a package folder, a `.go` file, or a program built already, which is then debugged as it is |
+| `followExec` | a regular expression: programs the debugged one starts are debugged too when their command line matches; `.*` for all |
+| `substitutePath` | where the sources were when the program was built elsewhere: `[{ "from": "${workspaceFolder}", "to": "/build/app" }]` |
+
 Use `language` here rather than `"command": "lldb-dap"`: a command of your
 own starts the debugger without what the extension sets up for it.
 
