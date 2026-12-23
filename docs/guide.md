@@ -273,9 +273,9 @@ Some more:
   recording, and **count calls**, which counts each call and where it came
   from. Counting stops the program briefly on every call, so leave it off
   for functions called thousands of times a second.
-- If a sample holds the program longer than three seconds, for example
-  while the debugger loads symbols, the recording stops and tells you why,
-  so the program does not freeze.
+- The first samples can hold the program for a while as the debugger loads
+  symbols. The recording goes on once they are loaded, and that time is not
+  counted as the program's.
 
 ### Go profiles
 
