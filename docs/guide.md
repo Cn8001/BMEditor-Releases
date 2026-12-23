@@ -118,6 +118,13 @@ Open a `.go` file and gopls starts behind the scenes. You get:
   warnings, infos or hints from it. The eye on a row ignores that kind of
   problem in this project, in the code too; **ignored** brings kinds back. An
   error cannot be ignored.
+- **Go checks**, in Settings, says how much of what gopls finds shows, in the
+  code and in Problems. **Errors only**; **Errors and likely bugs**, with go
+  vet and staticcheck's warnings; **Standard**, the default, with
+  simplifications, unused and deprecated code and newer ways to write it; or
+  **Everything**, with style too, such as a package without a comment. A
+  project can choose its own in Project Settings. Ctrl+. offers the fixes of
+  what does not show as well.
 - **Rename** (F2) across the whole project.
 - **The light bulb** (Ctrl+.) on a line with a problem: the fixes gopls
   offers, plus "Fix with Claude".
@@ -555,6 +562,7 @@ Want to write one? See [extensions.md](extensions.md).
 | Tab size, Insert spaces | Go always uses tabs |
 | Font size | for the editor and the terminals; Ctrl+= and Ctrl+- zoom too |
 | Show the splash at start | |
+| Go checks | how much of what gopls finds shows; see Writing Go |
 | Let Claude Code use the debugger / Docker | see Claude Code above |
 | Each extension's settings | API keys and the like; secrets stay out of the window |
 
@@ -570,6 +578,7 @@ its `.bmproj`:
 | Run (F5): build flags | `-tags=desktop,production`, for go run and the debugger |
 | Run (F5): environment | one `KEY=value` per line |
 | Run (F5): working folder | a profile's own, such as `${workspaceFolder}/testdata` |
+| Go checks | wins over the same setting in Settings |
 | Debug (F5) | the debugger, mode, attach address, program and build; see Debugging |
 | Extensions' project settings | they win over the same setting in Settings |
 

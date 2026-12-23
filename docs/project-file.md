@@ -45,6 +45,7 @@ field keeps the editor's normal behaviour.
 | `kind` | `go`, `empty`, or a kind an extension adds, such as `cpp`. A kind no installed extension knows opens as `empty` |
 | `run` | how Run (Ctrl+F5) and Debug (F5) start the program; see below |
 | `debug` | a debugger of your own instead of the language's, and named launches; see below |
+| `goChecks` | how much of what gopls finds shows: `errors`, `bugs`, `standard` or `all`. Left out, each person's own setting applies (after BMEditor 0.2.1) |
 | `settings` | extensions' settings for this project; see below |
 
 ## run
