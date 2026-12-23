@@ -4,7 +4,7 @@ BMEditor is a desktop IDE that any language can plug into through
 extensions, with Go built in, batteries included. If you have used VS Code,
 most of it will feel familiar within a few minutes: the same keys, the same
 panels in the same places. What it adds is a debugger that is set up the
-moment you open a project, Claude Code and Docker next to your code, and a
+moment you open a project, a coding agent and Docker next to your code, and a
 way to bring in other languages without a marketplace.
 
 This guide walks through it in the order you will probably meet things.
@@ -61,7 +61,7 @@ the top left.
 The window has the usual parts:
 
 - The **top bar**: the project menu on the left, then Run, Debug, Build,
-  Test and Vet, the Make menu when there is a Makefile, and the Claude and
+  Test and Vet, the Make menu when there is a Makefile, and the agent and
   Docker buttons on the right. It doubles as the title bar: drag its empty
   parts to move the window and double-click to maximise.
 - The **Explorer** on the left (Ctrl+B to hide it). It follows whatever tab
@@ -76,7 +76,8 @@ The window has the usual parts:
   Console, plus Call Stack, Threads and Recording while debugging. Any of
   them can float in a window of its own; see
   [Arranging the panels](#arranging-the-panels).
-- The **side panel** on the right, for Claude Code and Docker.
+- The **side panel** on the right, for Docker and your coding agent: Claude
+  Code, GitHub Copilot CLI or OpenCode.
 - The **status bar** at the bottom: the git branch, error and warning
   counts, the cursor position, indentation, encoding, line endings and the
   language. Click any of the last four to change it. In a Go project, or
@@ -128,7 +129,7 @@ Open a `.go` file and gopls starts behind the scenes. You get:
   what does not show as well.
 - **Rename** (F2) across the whole project.
 - **The light bulb** (Ctrl+.) on a line with a problem: the fixes gopls
-  offers, plus "Fix with Claude".
+  offers, plus "Fix with Claude", or whichever coding agent you use.
 - **Inlay hints**, the parameter names and inferred types written into the
   code. Turn them on and off from the palette.
 
@@ -203,7 +204,7 @@ nothing runs yet, F10 starts the program and stops where it begins:
 
 The Call Stack lists the frames of the current thread. Frames outside your
 project are folded into **[External Code]**; right-click for Show External
-Code, to copy the stack, or to ask Claude about a frame. Double-click a
+Code, to copy the stack, or to ask your agent about a frame. Double-click a
 caller to see its line: it gets a green arrow, and the yellow one stays
 where the program is. The Threads window lists every thread, or every
 goroutine in Go, with where it is; double-click one to make it current, and
@@ -222,9 +223,10 @@ runs, what you type there is the program's input, so a program that reads
 from stdin works; Ctrl+D ends the input. While it is paused, it evaluates
 expressions in the current frame.
 
-Stuck on a stop? **Debug: Ask Claude about this Stop** hands Claude where
+Stuck on a stop? **Debug: Ask Claude about this Stop** hands your agent where
 the program is and what its variables hold, and **Debug: Ask Claude about
-the Threads** where every thread waits, for deadlocks and leaks.
+the Threads** where every thread waits, for deadlocks and leaks. With
+another [coding agent](#coding-agents), they carry its name.
 
 ### Other ways to stop
 
@@ -480,31 +482,52 @@ your own shell (PowerShell on Windows), and you can open several.
   Ctrl+C is still the interrupt, as it should be.
 - **Ctrl+click** a URL to open it in the browser.
 
-## Claude Code
+## Coding agents
 
-Press **Ctrl+Shift+C** to open Claude Code in the side panel. It starts in
-your project folder, so it sees your code. You need `claude` installed; on
-Windows it runs natively, or in WSL if that is where you have it.
+Press **Ctrl+Shift+C** to open your coding agent in the side panel. It starts
+in your project folder, so it sees your code. There are three to choose from.
+Click the name at the top of the panel, or pick one in Settings, under
+Assistant:
 
-When Claude edits a file you have open, the tab reloads with every change
-marked, and you keep or reject each one, just like a review.
+| Agent | What it needs |
+|---|---|
+| **Claude Code** | the `claude` command |
+| **GitHub Copilot CLI** | the `copilot` command (`npm install -g @github/copilot`) and a Copilot plan |
+| **OpenCode** | the `opencode` command, which BMEditor offers to install. It uses its own login, or the provider, model and key you give it in Settings |
 
-There are a few ways to hand Claude something:
+On Windows they run natively, or in WSL if that is where you have them.
 
-- Select code and press **Ctrl+Alt+K**, or click the **Ask Claude** button
-  that appears beside the selection. The code goes into Claude's prompt with
+When the agent asks to change a file, the file opens with the change as a
+diff, and you accept or reject it before it is made. With Claude Code and
+Copilot CLI you decide on each change; an OpenCode edit is accepted or
+rejected as a whole. In Settings you can have the diffs in a window of their
+own, or leave them in the agent's terminal.
+
+There are a few ways to hand the agent something. These carry the name of
+the agent you chose, such as Fix with Copilot:
+
+- Select code and press **Ctrl+Alt+K**, or click the **Ask** button that
+  appears beside the selection. The code goes into the agent's prompt with
   its file and line numbers, and waits there for your question.
-- **Fix with Claude** in the light bulb, on a line with an error.
-- **Ask Claude about this Stop** while debugging.
+- **Fix with** the agent in the light bulb, on a line with an error.
+- **Ask** it **about this Stop** while debugging.
 
-Claude can also work the editor itself. In Settings, under Claude Code, turn
-on **Let Claude Code use the debugger** and **Let Claude Code use Docker**,
-then restart Claude in its panel. Claude can then set breakpoints, start and
-step a session, read variables, record what the program runs and break on
-a function or a value, or run docker commands in your project, and you
-watch every step happen in the editor. Claude can also read the Output
-panel and change the project's settings the way Project Settings does.
-Claude Code still asks your permission before it uses these tools.
+The agent can also work the editor itself. In Settings, under Assistant, turn
+on **Let the assistant use the debugger** and **Let the assistant use
+Docker**, then restart the agent in its panel. It can then set breakpoints,
+start and step a session, read variables, record what the program runs and
+break on a function or a value, or run docker commands in your project, and
+you watch every step happen in the editor. It can also read the Output panel
+and change the project's settings the way Project Settings does. Whether it
+asks you before it uses these tools is up to the agent's own permissions.
+
+### Copilot suggestions while you type
+
+GitHub Copilot can suggest code in the editor too, whichever agent is in the
+side panel. In Settings, under Copilot, turn on **Suggest while typing**,
+download its language server and sign in. A suggestion shows in grey: **Tab**
+takes it, **Ctrl+Right** takes its next word and **Esc** dismisses it.
+**Alt+\\** asks for one. Copilot sends the code you edit to GitHub.
 
 ## Docker
 
@@ -577,7 +600,8 @@ Want to write one? See [extensions.md](extensions.md).
 | Font size | for the editor and the terminals; Ctrl+= and Ctrl+- zoom too |
 | Show the splash at start | |
 | Go checks | how much of what gopls finds shows; see Writing Go |
-| Let Claude Code use the debugger / Docker | see Claude Code above |
+| Assistant | the agent in the side panel, where its edits show, and whether it may use the debugger and Docker; see Coding agents |
+| Copilot | suggestions while you type; see Coding agents |
 | Each extension's settings | API keys and the like; secrets stay out of the window |
 
 **Project Settings** (Ctrl+Shift+,) belong to the project and are saved in
@@ -636,8 +660,8 @@ Windows and `~/.config/bmeditor` on Linux.
 | Ctrl+Shift+B | build |
 | Ctrl+\` | terminal |
 | Ctrl+J / Ctrl+B | bottom panel / sidebar |
-| Ctrl+Shift+C / Ctrl+Shift+D | Claude / Docker |
-| Ctrl+Alt+K | send the selection to Claude |
+| Ctrl+Shift+C / Ctrl+Shift+D | coding agent / Docker |
+| Ctrl+Alt+K | send the selection to the agent |
 | Ctrl+, / Ctrl+Shift+, | settings / project settings |
 
 ## About and licences

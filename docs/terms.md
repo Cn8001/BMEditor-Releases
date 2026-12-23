@@ -41,8 +41,8 @@ are those their own authors give.
 
 ## Other programs
 
-The programs BMEditor starts, such as go, gopls, dlv, git, make, docker
-and claude, are not part of BMEditor either. Each is under its own terms.
+The programs BMEditor starts, such as go, gopls, dlv, git, make, docker,
+claude, copilot and opencode, are not part of BMEditor either. Each is under its own terms.
 
 GitHub Copilot's language server, which BMEditor downloads from npm only
 when you ask, is GitHub's. It sends the code you edit to GitHub, under

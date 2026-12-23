@@ -3,8 +3,8 @@
 BMEditor can open folders that live somewhere else: in WSL, on a server or a
 virtual machine you reach over SSH, on another Windows computer, or inside a
 Docker container. The editor stays on your computer, while your terminals,
-Go, git, the debugger and Claude Code run on the other machine, right next
-to the files. You install nothing there yourself.
+Go, git, the debugger and your coding agent run on the other machine, right
+next to the files. You install nothing there yourself.
 
 ## Connecting
 
@@ -30,7 +30,7 @@ sets itself up there. After that it is quick.
 - **Open Folder** browses the other machine's folders.
 - Settings, recent projects and extensions are kept for each machine. The
   first time, your own settings are copied over.
-- The tools you use there, like Go, git, docker or Claude Code, need to be
+- The tools you use there, like Go, git, docker or your coding agent, need to be
   installed on that machine.
 
 ## If the connection drops
