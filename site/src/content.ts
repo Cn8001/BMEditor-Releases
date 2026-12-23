@@ -41,6 +41,7 @@ export const groups: Group[] = [
         body: [
           "gopls starts as soon as you open a .go file: completion that writes the import for you, hover docs, errors as you type, rename across the project and quick fixes.",
           "Saving runs goimports and gofmt. Run, build, test and vet are a key away, with run test and debug test links over every test function.",
+          "You choose how much of what gopls finds shows, from errors only to everything, for yourself or for one project. Problems can hide warnings or hints, or ignore one kind for good.",
         ],
         keys: [["F5", "Run"], ["Ctrl+Shift+B", "Build"], ["F2", "Rename"], ["Ctrl+.", "Quick fix"]],
         shots: [{ src: "img/editor.png", label: "Editor", alt: "BMEditor with a Go file open, the Explorer and the status bar" }],
@@ -80,7 +81,7 @@ export const groups: Group[] = [
         title: "Debugger",
         link: guide("debugging"),
         body: [
-          "Ctrl+F5 starts Delve for Go (F5 up to version 0.2.1, where Ctrl+F5 runs). Breakpoints can have a condition, log a message, stop on a function by name or stop when a value changes. When the program stops, each variable's value is written at the end of its line.",
+          "Ctrl+F5 starts Delve for Go. Breakpoints can have a condition, log a message, stop on a function by name or stop when a value changes. When the program stops, each variable's value is written at the end of its line.",
           "In Go, attach to a program that runs already, call its functions while it is paused, open a core dump, or connect to a Delve on another machine. Detach, and the program runs on.",
           "A frontend and its backend can be debugged side by side, started together by one key. Other debuggers plug in too: the C/C++ extension brings GDB and LLDB, and Project Settings can attach to something already running, like QEMU.",
         ],
@@ -114,7 +115,7 @@ export const groups: Group[] = [
         link: guide("the-terminal"),
         body: [
           "A real terminal running your own shell, with copy, paste and clickable links, and as many as you like.",
-          "If the project has a Makefile, a Make menu lists its targets, with the descriptions from their comments.",
+          "If the project has a Makefile, a Make menu lists its targets, with the descriptions from their comments. CMake files are coloured, and their language server is one click away.",
         ],
         keys: [["Ctrl+`", "Terminal"], ["Ctrl+J", "Bottom panel"]],
         shots: [{ src: "img/terminal.png", label: "Terminal", alt: "The integrated terminal running go test" }],
