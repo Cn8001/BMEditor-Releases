@@ -30,7 +30,7 @@ const files = [
             <h2>Before you start</h2>
             <ul>
               <li>For Go work, have Go on your PATH, and git if you want to see changes. BMEditor offers to install the debugger the first time you debug.</li>
-              <li>Claude Code needs <code>claude</code> installed. On Windows it runs natively, or in WSL if that is where you have it.</li>
+              <li>For a coding agent, have <code>claude</code>, <code>copilot</code> or <code>opencode</code> installed. On Windows it runs natively, or in WSL if that is where you have it.</li>
               <li>To check a download, compare it with <a :href="download('SHA256SUMS')">SHA256SUMS</a> from the same release.</li>
             </ul>
             <p><a :href="guide('getting-it-running')">Getting it running</a> in the guide, or <a :href="`${repo}/releases`">every release</a> with its notes.</p>

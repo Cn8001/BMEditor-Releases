@@ -4,7 +4,7 @@ import { download, version } from '../content'
 import { href } from '../router'
 
 const built = [
-  { name: 'Claude Code', color: 'var(--cream)' },
+  { name: 'Coding agents', color: 'var(--cream)' },
   { name: 'Debugger', color: 'var(--red)' },
   { name: 'Docker', color: 'var(--blue)' },
   { name: 'Terminal', color: 'var(--green)' },

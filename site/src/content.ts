@@ -48,13 +48,14 @@ export const groups: Group[] = [
       },
       {
         id: "claude",
-        title: "Claude Code",
-        link: guide("claude-code"),
+        title: "Coding agents",
+        link: guide("coding-agents"),
         body: [
-          "Claude Code sits in the side panel and starts in your project folder. When it edits a file you have open, every change comes in marked, and you keep or reject each one like a review.",
-          "Select code and ask about it, fix an error from the light bulb, or ask about a debugger stop. If you allow it, Claude can also use the debugger and Docker while you watch.",
+          "Claude Code, GitHub Copilot CLI or OpenCode runs in the side panel, in your project folder. When it wants to change a file, the change opens as a diff, and you accept or reject it like a review.",
+          "Select code and ask about it, fix an error from the light bulb, or ask about a debugger stop. If you allow it, the agent can also use the debugger and Docker while you watch.",
+          "GitHub Copilot can suggest code while you type too, whichever agent you use.",
         ],
-        keys: [["Ctrl+Shift+C", "Open Claude Code"], ["Ctrl+Alt+K", "Ask about the selection"]],
+        keys: [["Ctrl+Shift+C", "Open the agent"], ["Ctrl+Alt+K", "Ask about the selection"]],
         shots: [{ src: "img/claude.png", label: "Review", alt: "Claude Code in the side panel with a proposed change shown as a review" }],
       },
       {
@@ -141,7 +142,7 @@ export const groups: Group[] = [
         link: `${repo}/blob/master/docs/remote.md`,
         body: [
           "Open a folder in WSL, on a server or VM over SSH, on another Windows computer or inside a Docker container, from the same window.",
-          "Terminals, Go, git, the debugger and Claude Code run on the other machine, next to the files. You install nothing there yourself.",
+          "Terminals, Go, git, the debugger and your coding agent run on the other machine, next to the files. You install nothing there yourself.",
         ],
         shots: [{ src: "img/remote.png", label: "Connect", alt: "The dialog listing WSL distros, SSH hosts and running containers to connect to" }],
       },
