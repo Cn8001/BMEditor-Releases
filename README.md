@@ -18,7 +18,7 @@ shortcuts follow VS Code, which makes it easy to feel at home.
 - **Claude Code** in the side panel. Its changes come in as a review, so you
   keep what you like. Select some code and press Ctrl+Alt+K to ask about it.
   If you allow it in Settings, Claude can also use the debugger and Docker.
-- **A debugger** on F5, with Delve for Go. Breakpoints can have conditions or
+- **A debugger**, with Delve for Go. Breakpoints can have conditions or
   just log a message, stop on a function, or stop when a value changes, and
   you see each variable's value right in the code. It can also attach to a Go
   program that runs already, call its functions, open its core dump, or
@@ -55,8 +55,9 @@ shortcuts follow VS Code, which makes it easy to feel at home.
    [Releases](https://github.com/Cn8001/BMEditor-Releases/releases) and run it.
 2. Have Go and git on your PATH.
 3. **New Project** (Ctrl+Shift+N), pick Go module, and you have a `main.go`.
-4. Press **Ctrl+F5** to run it, or click left of a line number for a
-   breakpoint and press **F5** to debug it.
+4. Press **F5** to run it, or click left of a line number for a breakpoint
+   and press **Ctrl+F5** to debug it. Up to BMEditor 0.2.1 the two keys are
+   the other way round.
 5. **Ctrl+Shift+P** opens the command palette, with every command and its
    shortcut.
 

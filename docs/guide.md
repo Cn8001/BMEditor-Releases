@@ -29,7 +29,7 @@ Microsoft.
 For Go work you need Go itself on your PATH, and git if you want to see
 changes. The language server (gopls) and the debugger (dlv) are installed
 with `go install`; the editor offers to install dlv the first time you
-press F5.
+debug.
 
 ## Your first project
 
@@ -143,8 +143,8 @@ that pointed at it.
 
 ## Running and testing
 
-- **Ctrl+F5** runs the program, **Ctrl+Shift+B** builds it, and Test and Vet
-  are in the top bar. Output streams into the Output panel. A
+- **F5** runs the program, **Ctrl+Shift+B** builds it, and Test and Vet
+  are in the top bar. Up to BMEditor 0.2.1, F5 debugs and Ctrl+F5 runs. Output streams into the Output panel. A
   `file:line:col` error in it is also in Problems, one click from the line.
 - **Shift+F5** stops whatever is running.
 - **Run with Arguments** asks for the arguments once. To keep them, and to
@@ -163,8 +163,9 @@ and over the file you can run all its tests. In `go.mod` there are links for
 
 ## Debugging
 
-Press **F5**. For Go, BMEditor starts Delve and runs the package of the file
-you are in, from the module root, the same way `make run` would.
+Press **Ctrl+F5** (F5 up to BMEditor 0.2.1). For Go, BMEditor starts Delve
+and runs the package of the file you are in, from the module root, the same
+way `make run` would.
 
 Click in the gutter, or press **F9**, to set a breakpoint. Right-click one
 to give it a condition (stop only when `i > 10`) or to make it a log point
@@ -185,7 +186,7 @@ When the program stops:
 
 Step with **F10** (over), **F11** (into) and **Shift+F11** (out), continue
 with **F5**, restart with **Ctrl+Shift+F5**, stop with **Shift+F5**. When
-nothing runs yet, F10 and F11 start the program and stop where it begins:
+nothing runs yet, F10 starts the program and stops where it begins:
 `main`, `WinMain`, or a script's first line.
 
 The Call Stack lists the frames of the current thread. Frames outside your
@@ -289,7 +290,7 @@ not count. Memory is estimated from a sample of the allocations.
   then finishes the call. A function the program never uses is not in the
   build and cannot be called.
 - When a call does not come back, **Pause** interrupts it in a program you
-  attached to. In one started with F5 it does so with extended Go debugging
+  attached to. In one started with Debug it does so with extended Go debugging
   on (see below); without it, only Stop ends the call.
 - Right-click a breakpoint, **Hit count…**, to stop only on some of its
   hits: `== 5` on the fifth, `> 5` on each after it, `% 5` on every fifth.
@@ -298,7 +299,7 @@ not count. Memory is estimated from a sample of the allocations.
 
 **Attach to Process…** in the Run and Debug view (or Debug: Attach to a
 Running Go Program…) lists the Go programs that run, those with the most
-debug information first. Pick one and debug it as if F5 had started it.
+debug information first. Pick one and debug it as if Debug had started it.
 **Wait for a Program to Start…**, at the end of the list, attaches to the
 next program that starts with the name you give.
 
@@ -353,7 +354,7 @@ that user. Keep it on `127.0.0.1` and reach it through SSH:
 ### Extended Go debugging
 
 These need Delve in its server mode. A program you attached to has it
-already. For programs started with F5, turn on **Extended Go debugging** in
+already. For programs started with Debug, turn on **Extended Go debugging** in
 Settings, or accept when the editor offers it.
 
 - **Debug: Write a Core Dump…** saves the paused program's memory to a file
@@ -376,8 +377,9 @@ A launch that also debugs the programs it starts does not use this mode.
 A frontend and its backend, or a server and its client, often need to be
 debugged together. In **Project Settings, Debug launches**, add a launch
 for each program (a language's debugger, or a debugger command, with a
-run profile), then a **compound** that ticks them, and set **F5 starts** to
-the compound. F5 then starts them side by side. **Debug: Start…** starts
+run profile), then a **compound** that ticks them, and set
+**Debug (Ctrl+F5) starts** to the compound. Debug then starts them side by
+side. **Debug: Start…** starts
 any one of them next to what is already running.
 
 The debug toolbar has a session picker while more than one runs. Variables,
@@ -399,14 +401,14 @@ panel's tabs to reorder them. The layout is kept for next time.
 
 ### Debugging something other than Go
 
-Out of the box, F5 debugs Go. Other languages get a debugger from an
+Out of the box, Debug is for Go. Other languages get a debugger from an
 extension. The C/C++ extension, for instance, builds your solution, CMake or
 Makefile project and debugs its startup project with GDB or LLDB. In a very
 large program LLDB reads debug symbols as they are needed and looks for a
 breakpoint only in the module its file is built into, where it can tell;
 the extension's settings change that.
 
-For anything else, open **Project Settings, Debug (F5)**. Every field you
+For anything else, open **Project Settings, Debug (Ctrl+F5)**. Every field you
 leave empty keeps the normal behaviour, so fill in only what you need:
 
 | Field | For example |
@@ -420,7 +422,7 @@ leave empty keeps the normal behaviour, so fill in only what you need:
 Attach is how you debug something the editor did not start. QEMU is a good
 example: start it with `-s -S` in the terminal, and it waits for a debugger
 on port 1234. Set Mode to Attach, Attach to `localhost:1234`, Program to
-your ELF file with its symbols, and press F5. A gdbserver on a board works
+your ELF file with its symbols, and press Ctrl+F5. A gdbserver on a board works
 the same way.
 
 LLDB can also attach to a program already running on your machine by its
@@ -428,7 +430,7 @@ name: add a launch with the language `cpp`, Mode Attach and the program's
 path, and leave Attach to empty. One copy of it has to be running.
 [project-file.md](project-file.md#launches-and-compounds) has an example.
 
-These fields are used by F5, F10 and every Debug button. To keep more than
+These fields are used by Ctrl+F5, F10 and every Debug button. To keep more than
 one setup, such as one for the kernel and one for a tool next to it, add
 them as named launches instead; see
 [Several programs at once](#several-programs-at-once).
@@ -579,7 +581,7 @@ its `.bmproj`:
 | Run (F5): environment | one `KEY=value` per line |
 | Run (F5): working folder | a profile's own, such as `${workspaceFolder}/testdata` |
 | Go checks | wins over the same setting in Settings |
-| Debug (F5) | the debugger, mode, attach address, program and build; see Debugging |
+| Debug (Ctrl+F5) | the debugger, mode, attach address, program and build; see Debugging |
 | Extensions' project settings | they win over the same setting in Settings |
 
 Each setting shows as what it is: a checkbox, a dropdown, or a path with
@@ -614,11 +616,11 @@ Windows and `~/.config/bmeditor` on Linux.
 | Alt+Up / Alt+Down | move the line |
 | Ctrl+/ | comment, or uncomment |
 | Ctrl+K Ctrl+C / Ctrl+K Ctrl+U | comment / uncomment |
-| F5 / Shift+F5 | debug / stop |
+| F5 / Shift+F5 | run, or continue when paused / stop |
+| Ctrl+F5 | debug |
 | F9 | breakpoint |
 | F10 / F11 / Shift+F11 | step over / into / out |
 | Ctrl+Alt+C / Ctrl+Alt+H | call stack / threads |
-| Ctrl+F5 | run |
 | Ctrl+Shift+B | build |
 | Ctrl+\` | terminal |
 | Ctrl+J / Ctrl+B | bottom panel / sidebar |

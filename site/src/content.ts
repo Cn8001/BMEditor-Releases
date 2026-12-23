@@ -42,7 +42,7 @@ export const groups: Group[] = [
           "gopls starts as soon as you open a .go file: completion that writes the import for you, hover docs, errors as you type, rename across the project and quick fixes.",
           "Saving runs goimports and gofmt. Run, build, test and vet are a key away, with run test and debug test links over every test function.",
         ],
-        keys: [["Ctrl+F5", "Run"], ["Ctrl+Shift+B", "Build"], ["F2", "Rename"], ["Ctrl+.", "Quick fix"]],
+        keys: [["F5", "Run"], ["Ctrl+Shift+B", "Build"], ["F2", "Rename"], ["Ctrl+.", "Quick fix"]],
         shots: [{ src: "img/editor.png", label: "Editor", alt: "BMEditor with a Go file open, the Explorer and the status bar" }],
       },
       {
@@ -80,11 +80,11 @@ export const groups: Group[] = [
         title: "Debugger",
         link: guide("debugging"),
         body: [
-          "F5 starts Delve for Go. Breakpoints can have a condition, log a message, stop on a function by name or stop when a value changes. When the program stops, each variable's value is written at the end of its line.",
+          "Ctrl+F5 starts Delve for Go (F5 up to version 0.2.1, where Ctrl+F5 runs). Breakpoints can have a condition, log a message, stop on a function by name or stop when a value changes. When the program stops, each variable's value is written at the end of its line.",
           "In Go, attach to a program that runs already, call its functions while it is paused, open a core dump, or connect to a Delve on another machine. Detach, and the program runs on.",
-          "A frontend and its backend can be debugged side by side, started together by one F5. Other debuggers plug in too: the C/C++ extension brings GDB and LLDB, and Project Settings can attach to something already running, like QEMU.",
+          "A frontend and its backend can be debugged side by side, started together by one key. Other debuggers plug in too: the C/C++ extension brings GDB and LLDB, and Project Settings can attach to something already running, like QEMU.",
         ],
-        keys: [["F5", "Debug"], ["F9", "Breakpoint"], ["F10", "Step over"], ["F11", "Step into"]],
+        keys: [["Ctrl+F5", "Debug"], ["F9", "Breakpoint"], ["F10", "Step over"], ["F11", "Step into"]],
         shots: [{ src: "img/debug.png", label: "Debugging", alt: "A Go program stopped at a breakpoint with variable values written in the code" }],
       },
       {

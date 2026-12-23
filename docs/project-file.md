@@ -43,7 +43,7 @@ field keeps the editor's normal behaviour.
 |---|---|
 | `name` | the project's name, at most 64 characters; spaces are fine |
 | `kind` | `go`, `empty`, or a kind an extension adds, such as `cpp`. A kind no installed extension knows opens as `empty` |
-| `run` | how Run (Ctrl+F5) and Debug (F5) start the program; see below |
+| `run` | how Run (F5) and Debug (Ctrl+F5) start the program; see below |
 | `debug` | a debugger of your own instead of the language's, and named launches; see below |
 | `goChecks` | how much of what gopls finds shows: `errors`, `bugs`, `standard` or `all`. Left out, each person's own setting applies (after BMEditor 0.2.1) |
 | `settings` | extensions' settings for this project; see below |
@@ -77,7 +77,7 @@ Run menu or in Project Settings, and it is saved as `profile`.
 
 ## debug
 
-What F5 uses instead of the language's debugger. For Go you need none of
+What Debug uses instead of the language's debugger. For Go you need none of
 it: Delve is built in. This is for the rest, such as a kernel under QEMU or
 a board with gdbserver.
 
@@ -108,7 +108,7 @@ To keep several ways to debug, or to debug two programs at once, name them
 |---|---|
 | `launches` | named ways to debug; see below |
 | `compounds` | groups of launches that start side by side: `{ "name": ..., "launches": [names] }` |
-| `start` | the launch or compound F5 starts, by name. Empty uses the fields above |
+| `start` | the launch or compound Debug starts, by name. Empty uses the fields above |
 
 A launch has a `name` and the same keys as `debug` itself (`command`,
 `mode`, `target`, `program`, `prepare`), plus:

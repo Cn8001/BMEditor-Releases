@@ -91,7 +91,7 @@ extension adds gdb:
 ]
 ```
 
-- F5 in a file of one of `languages` starts `command`.
+- Debug in a file of one of `languages` starts `command`.
 - `prepare` runs before each session, to build what is debugged. If it
   fails, its output is in the Debug Console and the session does not start.
 - `cleanup` lists files removed when the session ends. Only a file that
@@ -100,7 +100,7 @@ extension adds gdb:
   The project's run arguments and environment are added to it.
 - `transport` is `stdio` (the default) or `tcp`. With `tcp`, write `{port}`
   in `command` and the editor fills in a free port and connects there.
-- `entry` is where F10 and F11 stop a program they start, as a function
+- `entry` is where F10 stops a program it starts, as a function
   breakpoint: `Program.Main`, or several, `"WinMain,main"`, of which the
   program stops on the one it has.
   Left out, it is `main`, `wmain`, `WinMain` or `wWinMain`. A script
@@ -115,7 +115,7 @@ In `prepare`, `cleanup` and `launch` these are filled in:
 | Name | Value |
 |---|---|
 | `${workspaceFolder}` | the open folder |
-| `${file}` | the file F5 was pressed in |
+| `${file}` | the file Debug was started in |
 | `${fileDirname}` | its folder |
 | `${fileBasename}` | its name |
 | `${fileBasenameNoExtension}` | its name without the extension |
@@ -419,10 +419,10 @@ api.register({
 - `kind` is the project kind it serves; `when()` can narrow it further.
 - `label` names the group and `logo` is its image, by default your kind's
   icon.
-- `run` is Ctrl+F5, `build` Ctrl+Shift+B and `stop` Shift+F5. `test` and
+- `run` is F5 (Ctrl+F5 up to BMEditor 0.2.1), `build` Ctrl+Shift+B and `stop` Shift+F5. `test` and
   `more` (further buttons after Test) have no key.
 - `debug` left out is the editor's debugger, found by the file's language,
-  on F5. Give your own action instead, or `false` to hide the button.
+  on Ctrl+F5. Give your own action instead, or `false` to hide the button.
 - `menu` fills the arrow beside Debug.
 - Each action's `label`, `icon` (a codicon name) and `title` may be functions,
   so a button can change with your extension's state. `enabled()` greys it
