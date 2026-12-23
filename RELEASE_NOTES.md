@@ -1,54 +1,38 @@
-# BMEditor 0.2.1
+# BMEditor 0.2.2
 
-The Go debugger grows up. It used to start a program and step through it;
-now it also attaches to one that runs already, calls its functions, opens
-core dumps and reaches a Delve on another machine. Go programs can be
-profiled without stopping them, and PDFs open in the editor.
-
-## New
-
-- Attach to a running Go program. Debug: Attach to a Running Go Program…
-  lists them, or waits for one to start. **Shift+F5** detaches and leaves
-  the program running.
-- Call a function of the paused program with `call double(21)` in the Debug
-  Console, or Debug: Call Function….
-- Set a variable's value with a double click, stop only on some of a
-  breakpoint's hits (`== 5`, `> 5`, `% 5`), and see a panic's message and
-  stack in the Debug Console. The first two work with any debugger that
-  offers them.
-- Go profiles. A profile link over tests and benchmarks, and Go: Profile
-  Running Program… for one that serves `net/http/pprof`, show CPU time,
-  memory, goroutines, blocking or lock contention in the Recording panel.
-  The program is not paused for it. pprof files can be opened and saved.
-- Debug a Go binary that is built already, or open a core dump to look at
-  its goroutines, stacks and variables.
-- Connect to a Delve that runs on another machine. The editor finds your
-  sources by itself.
-- Goroutines… in the Threads panel hides the runtime's own goroutines,
-  filters them by place, or names them by their pprof labels.
-- Extended Go debugging, a setting that is off by default, adds three more
-  to programs started with F5: write a core dump, jump to another line of
-  the function, and list the goroutines waiting on a channel. A program you
-  attached to has them already.
-- A Go launch can also debug the programs it starts.
-- PDFs open in the editor, up to 256 MB. Zoom with Ctrl+wheel, fit the
-  page to the pane, and select and copy text. Scripts inside a PDF never
-  run.
-- The Debug button has a menu to pick the launch F5 starts, as Run has for
-  its profiles, and the button in Run and Debug names what it will start.
-- Find in a file shows how many matches there are and which one you are on.
-- **Ctrl+K Ctrl+C** comments the selected lines and **Ctrl+K Ctrl+U**
-  uncomments them.
-
-## Improved
-
-- A text file over 8 MB can be opened, up to 256 MB: the editor says how
-  large it is and asks first, where it used to call the file binary.
-- A file keeps its scroll position when you switch tabs, and so does the
-  Markdown preview.
-- Long lines in a Markdown preview's code block scroll sideways.
+**F5 now runs your program and Ctrl+F5 debugs it.** It was the other way
+round. This release also lets you decide how much Go and the Problems list
+tell you, and CMake files get colours and a language server.
 
 ## Changed
 
-- Stop on an attached program now detaches, for every debugger, C and C++
-  too. Debug: End the Attached Program… ends it.
+- **F5** runs and **Ctrl+F5** debugs. While a program is paused, both
+  continue it. Where there is nothing to run without a debugger, such as a
+  PowerShell script, F5 still debugs.
+- **F11** only steps into a function now. **F10** still starts the program
+  and stops where it begins.
+
+## New
+
+- Go checks, in Settings, says how much of what gopls finds shows: errors
+  only, likely bugs too, the standard set, or everything. A project can
+  choose its own in Project Settings.
+- Buttons over the Problems list hide errors, warnings, infos or hints. The
+  eye on a row ignores that kind of problem in the project, and **ignored**
+  brings it back.
+- `CMakeLists.txt` and `.cmake` files are coloured. The status bar offers to
+  download cmake-language-server for completion and help on hover; nothing
+  is downloaded until you say so.
+- Extensions can add items to the status bar.
+
+## Improved
+
+- The breadcrumbs scroll sideways with the mouse wheel when they do not
+  fit, and show where the cursor is.
+- The Explorer shows an extension's own icon for its files, as the tabs do.
+
+## Fixed
+
+- Attach to Process… is offered only in Go projects.
+- The project kinds in Project Settings wrap instead of running out of the
+  window.

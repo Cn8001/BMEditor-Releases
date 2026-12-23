@@ -71,6 +71,7 @@ The window has the usual parts:
   last one clicked. Delete then removes them all, and dragging one moves
   them all.
 - The **editor** in the middle, with tabs above and breadcrumbs under them.
+  The mouse wheel scrolls either sideways when it does not fit.
 - The **bottom panel** (Ctrl+J): Problems, Output, Terminal and the Debug
   Console, plus Call Stack, Threads and Recording while debugging. Any of
   them can float in a window of its own; see
@@ -141,11 +142,22 @@ tags, implement an interface, organize imports, `go mod tidy`, `go get`, and
 Moving a file or folder in the Explorer by dragging it updates the imports
 that pointed at it.
 
+## CMake files
+
+`CMakeLists.txt` and `.cmake` files are coloured. For completion and help on
+hover, click **Install cmake-language-server** in the status bar with one
+open. BMEditor asks first, then downloads it from PyPI, about 3 MB, and uv
+and Python as well if they are missing. On another machine it is installed
+there. It asks `cmake` for the commands and variables it completes, so have
+cmake on your PATH. Building a CMake project takes the C/C++ extension.
+
 ## Running and testing
 
 - **F5** runs the program, **Ctrl+Shift+B** builds it, and Test and Vet
-  are in the top bar. Up to BMEditor 0.2.1, F5 debugs and Ctrl+F5 runs. Output streams into the Output panel. A
+  are in the top bar. Output streams into the Output panel. A
   `file:line:col` error in it is also in Problems, one click from the line.
+  Where there is no Run, as for a PowerShell script, F5 debugs. Before
+  BMEditor 0.2.2, F5 debugs and Ctrl+F5 runs.
 - **Shift+F5** stops whatever is running.
 - **Run with Arguments** asks for the arguments once. To keep them, and to
   set environment variables, open Project Settings (Ctrl+Shift+,), where they
@@ -163,7 +175,7 @@ and over the file you can run all its tests. In `go.mod` there are links for
 
 ## Debugging
 
-Press **Ctrl+F5** (F5 up to BMEditor 0.2.1). For Go, BMEditor starts Delve
+Press **Ctrl+F5** (F5 before BMEditor 0.2.2). For Go, BMEditor starts Delve
 and runs the package of the file you are in, from the module root, the same
 way `make run` would.
 
@@ -379,8 +391,8 @@ debugged together. In **Project Settings, Debug launches**, add a launch
 for each program (a language's debugger, or a debugger command, with a
 run profile), then a **compound** that ticks them, and set
 **Debug (Ctrl+F5) starts** to the compound. Debug then starts them side by
-side. **Debug: Start…** starts
-any one of them next to what is already running.
+side. **Debug: Start…** starts any one of them next to what is already
+running.
 
 The debug toolbar has a session picker while more than one runs. Variables,
 watches and the Debug Console show the session picked there, and a session

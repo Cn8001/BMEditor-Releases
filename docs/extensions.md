@@ -344,7 +344,7 @@ export default function activate(api) {
 
 | | |
 |---|---|
-| `api.register({...})` | `panels`, `previews`, `commands`, `toolbar`, `project`, `keydown`, `shortcuts`, `languages`, `formatOnSave`, `reset` |
+| `api.register({...})` | `panels`, `previews`, `commands`, `toolbar`, `status`, `project`, `keydown`, `shortcuts`, `languages`, `formatOnSave`, `reset` |
 | `api.call(method, params)` | calls your backend; the promise has `cancel()` |
 | `api.on(method, fn)` | hears your backend's notifications; returns an unsubscribe |
 | `api.settings()` | your settings' values, and which secrets are set |
@@ -369,6 +369,11 @@ In `register`:
   view)` switches a tab to `edit`, `split` or `preview` (0.1.12).
 - `toolbar` is a Vue component in the top bar. It gets a `compact` prop from
   0 to 3 as the window narrows: drop text first, keep the buttons.
+- `status` adds items to the status bar, right of the file's language, such
+  as the Python a file runs with: `{ id, text(), title(), warn(), when(),
+  items(), pick(id) }`. A click lists what `items` resolves to
+  (`[{ id, label, detail, icon }]`) and `pick` gets the id chosen. `title`,
+  `warn` (the warning colour) and `when` may be left out (0.2.2).
 - `languages` adds to a language of your manifest: `support(tab)` returns a
   CodeMirror extension (highlighting, completion), and `changed` and
   `closed` are called for its tabs.
@@ -419,8 +424,11 @@ api.register({
 - `kind` is the project kind it serves; `when()` can narrow it further.
 - `label` names the group and `logo` is its image, by default your kind's
   icon.
-- `run` is F5 (Ctrl+F5 up to BMEditor 0.2.1), `build` Ctrl+Shift+B and `stop` Shift+F5. `test` and
-  `more` (further buttons after Test) have no key.
+- `run` is F5 (Ctrl+F5 before BMEditor 0.2.2), `build` Ctrl+Shift+B and
+  `stop` Shift+F5. `test` and `more` (further buttons after Test) have no
+  key. Without a `run`, F5 debugs. From 0.2.2 the editor puts today's key in
+  titles that say `(F5)` or `(Ctrl+F5)`, and beside commands with either as
+  their `kbd`: Ctrl+F5 when the command's id has `debug` in it, else F5.
 - `debug` left out is the editor's debugger, found by the file's language,
   on Ctrl+F5. Give your own action instead, or `false` to hide the button.
 - `menu` fills the arrow beside Debug.

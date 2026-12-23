@@ -44,6 +44,13 @@ are those their own authors give.
 The programs BMEditor starts, such as go, gopls, dlv, git, make, docker
 and claude, are not part of BMEditor either. Each is under its own terms.
 
+GitHub Copilot's language server, which BMEditor downloads from npm only
+when you ask, is GitHub's. It sends the code you edit to GitHub, under
+GitHub's terms for Copilot.
+
+cmake-language-server, which BMEditor downloads from PyPI only when you
+ask, with uv and Python when they are missing, is its own authors'.
+
 ## Third-party software in BMEditor
 
 The libraries BMEditor itself contains keep their own licences. Each one,

@@ -47,7 +47,8 @@ shortcuts follow VS Code, which makes it easy to feel at home.
 - **Other machines**: open a folder in WSL, on a server or VM over SSH, on
   another Windows computer, or in a Docker container, from the same window.
   There is nothing to install there.
-- A **Make** menu, if your project has a Makefile.
+- A **Make** menu, if your project has a Makefile, and colours for **CMake**
+  files, with a language server one click away.
 
 ## Five minutes to start
 
@@ -56,8 +57,8 @@ shortcuts follow VS Code, which makes it easy to feel at home.
 2. Have Go and git on your PATH.
 3. **New Project** (Ctrl+Shift+N), pick Go module, and you have a `main.go`.
 4. Press **F5** to run it, or click left of a line number for a breakpoint
-   and press **Ctrl+F5** to debug it. Up to BMEditor 0.2.1 the two keys are
-   the other way round.
+   and press **Ctrl+F5** to debug it. Before BMEditor 0.2.2 the two keys
+   are the other way round.
 5. **Ctrl+Shift+P** opens the command palette, with every command and its
    shortcut.
 
