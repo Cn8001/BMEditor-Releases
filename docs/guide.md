@@ -114,7 +114,10 @@ Open a `.go` file and gopls starts behind the scenes. You get:
   of the call you are in.
 - **Errors and warnings** as you type, underlined in the code, listed in
   Problems, counted in the status bar, and marked on the scrollbar so you can
-  spot one far down the file.
+  spot one far down the file. The buttons over the Problems list hide errors,
+  warnings, infos or hints from it. The eye on a row ignores that kind of
+  problem in this project, in the code too; **ignored** brings kinds back. An
+  error cannot be ignored.
 - **Rename** (F2) across the whole project.
 - **The light bulb** (Ctrl+.) on a line with a problem: the fixes gopls
   offers, plus "Fix with Claude".
